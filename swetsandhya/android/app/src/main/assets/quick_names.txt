@@ -1,0 +1,1964 @@
+abacavir	Abacavir
+abciximab	Abciximab
+abemaciclib	Abemaciclib
+abhayarista	Abhayarista
+abiraterone	Abiraterone
+acalabrutinib	Acalabrutinib
+acamprosate	Acamprosate
+acarbose	Acarbose
+acebrophylline	Acebrophylline
+acebutolol	Acebutolol
+aceclofenac	Aceclofenac
+acemetacin	Acemetacin
+acenocoumarol	Acenocoumarol
+acesulfame	Acesulfame
+acetaminophen	Paracetamol
+acetate formulation	Acetate Formulation
+acetazolamide	Acetazolamide
+acetic acid	Acetic Acid
+acetylcysteine	Acetylcysteine
+acetylsalicylic acid	Aspirin
+acidic component	Acidic Component
+acitretin	Acitretin
+aclidinium	Aclidinium
+acotiamide	Acotiamide
+activated charcoal	Activated Charcoal
+acyclovir	Acyclovir
+adalimumab	Adalimumab
+adapalene	Adapalene
+adefovir	Adefovir
+adefovir dipivoxil	Adefovir Dipivoxil
+ademetionine	Ademetionine
+adenosine	Adenosine
+adhatoda vasica	Adhatoda Vasica
+adrenaline	Adrenaline
+adrenochrome monosemicarbazone	Adrenochrome Monosemicarbazone
+adsorbed tetanus vaccine	Adsorbed Tetanus Vaccine
+afatinib dimaleate	Afatinib Dimaleate
+aflibercept	Aflibercept
+agomelatine	Agomelatine
+albendazole	Albendazole
+albumin	Albumin
+albuterol	Salbutamol
+alcaftadine	Alcaftadine
+alectinib	Alectinib
+alendronate	Alendronic Acid
+alendronic acid	Alendronic Acid
+alfacalcidol	Alfacalcidol
+alfuzosin	Alfuzosin
+alginic acid	Alginic Acid
+aliskiren	Aliskiren
+allantoin	Allantoin
+allium cepa	Allium Cepa
+allopurinol	Allopurinol
+allylestrenol	Allylestrenol
+almitrine bismesylate	Almitrine Bismesylate
+almotriptan	Almotriptan
+aloe	Aloe
+aloe indica	Aloe Indica
+aloe vera	Aloe Vera
+alogliptin	Alogliptin
+alogliptin benzoate	Alogliptin Benzoate
+alpha glycerylphosphorylcholine	Alpha Glycerylphosphorylcholine
+alpha ketoanalogue	Alpha Ketoanalogue
+alpha lipoic acid	Alpha Lipoic Acid
+alpha-amylase	Alpha-Amylase
+alpha-beta arteether	Alpha-Beta Arteether
+alphanate	Alphanate
+alprazolam	Alprazolam
+alprostadil	Alprostadil
+alteplase	Alteplase
+aluminium chloride hexahydrate	Aluminium Chloride Hexahydrate
+aluminium hydroxide	Aluminium Hydroxide
+aluminium oxide	Aluminium Oxide
+alverine	Alverine
+amalaki rasayana	Amalaki Rasayana
+amantadine	Amantadine
+ambar momiyaee	Ambar Momiyaee
+ambergris	Ambergris
+ambrisentan	Ambrisentan
+ambroxol	Ambroxol
+amifostine	Amifostine
+amikacin	Amikacin
+amiloride	Amiloride
+aminexil	Aminexil
+amino acid	Amino Acid
+amino acid keto analogues	Amino Acid Keto Analogues
+amino acids	Amino Acids
+aminocaproic acid	Aminocaproic Acid
+aminophylline	Aminophylline
+amiodarone	Amiodarone
+amisulpride	Amisulpride
+amitriptyline	Amitriptyline
+amlexanox	Amlexanox
+amlodipine	Amlodipine
+ammonium lactate	Ammonium Lactate
+amodiaquine	Amodiaquine
+amorolfine	Amorolfine
+amoxapine	Amoxapine
+amoxicillin	Amoxicillin
+amoxycillin	Amoxicillin
+amphotericin	Amphotericin
+ampicillin	Ampicillin
+amylmetacresol	Amylmetacresol
+anastrozole	Anastrozole
+andrographis paniculata	Andrographis Paniculata
+anidulafungin	Anidulafungin
+aniseed	Aniseed
+antazoline	Antazoline
+anti rh d immunoglobulin	Anti Rh D Immunoglobulin
+anti-thymocyte globulin	Anti-Thymocyte Globulin
+antihemophilic factor	Antihemophilic Factor
+antioxidants and micronutrients	Antioxidants And Micronutrients
+antithymocyte immunoglobulins	Antithymocyte Immunoglobulins
+apis mellifica	Apis Mellifica
+apixaban	Apixaban
+apremilast	Apremilast
+aprepitant	Aprepitant
+aprotinin	Aprotinin
+arabinoxylan	Arabinoxylan
+aravindasav	Aravindasav
+arformoterol	Arformoterol
+aripiprazole	Aripiprazole
+arjunarista	Arjunarista
+armodafinil	Armodafinil
+arsenic trioxide	Arsenic Trioxide
+arteether	Arteether
+artemether	Artemether
+artesunate	Artesunate
+articaine	Articaine
+asenapine	Asenapine
+ashoka bark	Ashoka Bark
+ashokarista	Ashokarista
+asparaginase	Asparaginase
+asparagus	Asparagus
+aspirin	Aspirin
+astaxanthin	Astaxanthin
+astemizole	Astemizole
+aswagandha	Aswagandha
+aswagandharista	Aswagandharista
+atazanavir	Atazanavir
+atenolol	Atenolol
+atezolizumab	Atezolizumab
+atomoxetine	Atomoxetine
+atorvastatin	Atorvastatin
+atosiban	Atosiban
+atovaquone	Atovaquone
+atracurium	Atracurium
+atropine	Atropine
+aushokarist	Aushokarist
+avanafil	Avanafil
+avibactam	Avibactam
+avobenzone	Avobenzone
+axitinib	Axitinib
+azacitidine	Azacitidine
+azathioprine	Azathioprine
+azelaic acid	Azelaic Acid
+azelastine	Azelastine
+azelnidipine	Azelnidipine
+azilsartan	Azilsartan
+azithromycin	Azithromycin
+aztreonam	Aztreonam
+bacillus calmette-guerin strain	Bacillus Calmette-Guerin Strain
+bacillus clausii	Bacillus Clausii
+bacillus clausii spores	Bacillus Clausii Spores
+bacitracin	Bacitracin
+bacitracin zinc	Bacitracin Zinc
+baclofen	Baclofen
+bacopa extract	Bacopa Extract
+bacterial lysate	Bacterial Lysate
+balanced salt	Balanced Salt
+balarista	Balarista
+balofloxacin	Balofloxacin
+baloxavir marboxil	Baloxavir Marboxil
+balsalazide	Balsalazide
+balsam peru	Balsam Peru
+bambuterol	Bambuterol
+bandish	Bandish
+barberry	Barberry
+baricitinib	Baricitinib
+barsina	Barsina
+basiliximab	Basiliximab
+bazedoxifene	Bazedoxifene
+beclometasone	Beclometasone
+beclometasone dipropionate	Beclometasone Dipropionate
+beclomethasone	Beclometasone
+beclomethasone dipropionate	Beclomethasone Dipropionate
+bedaquiline	Bedaquiline
+belladona	Belladona
+belleric	Belleric
+bemiparin	Bemiparin
+bempedoic acid	Bempedoic Acid
+benazepril	Benazepril
+bendamustine	Bendamustine
+benfotiamine	Benfotiamine
+benidipine	Benidipine
+benserazide	Benserazide
+benzalkonium	Benzalkonium
+benzathine penicillin	Benzathine Penicillin
+benzocaine	Benzocaine
+benzoic acid	Benzoic Acid
+benzoin	Benzoin
+benzonatate	Benzonatate
+benzoxonium	Benzoxonium
+benzoyl peroxide	Benzoyl Peroxide
+benztropine	Benztropine
+benzydamine	Benzydamine
+benzyl alcohol	Benzyl Alcohol
+benzyl benzoate	Benzyl Benzoate
+benzyl cinnamate	Benzyl Cinnamate
+benzyl nicotinate	Benzyl Nicotinate
+benzyl penicillin	Benzyl Penicillin
+bepotastine	Bepotastine
+besifloxacin	Besifloxacin
+beta-cyclodextrin	Beta-Cyclodextrin
+betacarotene	Betacarotene
+betahistine	Betahistine
+betamethasone	Betamethasone
+betamethasone dipropionate	Betamethasone Dipropionate
+betaxolol	Betaxolol
+betel nut	Betel Nut
+bethanechol	Bethanechol
+betrixaban	Betrixaban
+bevacizumab	Bevacizumab
+bezafibrate	Bezafibrate
+bicalutamide	Bicalutamide
+bicarbonate component	Bicarbonate Component
+bifonazole	Bifonazole
+bilastine	Bilastine
+bilberry fruit	Bilberry Fruit
+bile constituents	Bile Constituents
+bimatoprost	Bimatoprost
+biotin	Biotin
+biphasic insulin aspart	Biphasic Insulin Aspart
+bisacodyl	Bisacodyl
+bismuth oxide	Bismuth Oxide
+bismuth subgallate	Bismuth Subgallate
+bismuth subsalicylate	Bismuth Subsalicylate
+bisoprolol	Bisoprolol
+bisoprolol hemifumarate	Bisoprolol Hemifumarate
+bitter melon	Bitter Melon
+bivalirudin	Bivalirudin
+black cardamom	Black Cardamom
+black cohosh	Black Cohosh
+black pepper	Black Pepper
+bleomycin	Bleomycin
+blonanserin	Blonanserin
+bole rubra	Bole Rubra
+boric acid	Boric Acid
+bortezomib	Bortezomib
+bosentan	Bosentan
+bosutinib	Bosutinib
+boswellia serrata	Boswellia Serrata
+brahmi rasayan	Brahmi Rasayan
+brexpiprazole	Brexpiprazole
+brigatinib	Brigatinib
+brimonidine	Brimonidine
+brinzolamide	Brinzolamide
+brivaracetam	Brivaracetam
+bromazepam	Bromazepam
+bromelain	Bromelain
+bromfenac	Bromfenac
+bromhexine	Bromhexine
+bromocriptine	Bromocriptine
+brompheniramine	Brompheniramine
+buclizine	Buclizine
+budesonide	Budesonide
+bumetanide	Bumetanide
+bupivacaine	Bupivacaine
+buprenorphine	Buprenorphine
+bupropion	Bupropion
+buserelin	Buserelin
+buspirone	Buspirone
+busulfan	Busulfan
+butamben	Butamben
+butamirate	Butamirate
+butenafine	Butenafine
+butoconazole	Butoconazole
+butorphanol	Butorphanol
+butyl methoxydibenzoyl methane	Butyl Methoxydibenzoyl Methane
+butyl methoxydibenzoylmethane	Butyl Methoxydibenzoylmethane
+buzuri	Buzuri
+cabazitaxel	Cabazitaxel
+cabergoline	Cabergoline
+cabozantinib	Cabozantinib
+cactus extract	Cactus Extract
+cadexomer iodine	Cadexomer Iodine
+caffeine	Caffeine
+calamine	Calamine
+calcipotriol	Calcipotriol
+calcitonin	Calcitonin
+calcitriol	Calcitriol
+calcium	
+calcium acetate	Calcium Acetate
+calcium carbonate	Calcium Carbonate
+calcium chloride	Calcium Chloride
+calcium citrate	Calcium Citrate
+calcium citrate malate	Calcium Citrate Malate
+calcium dobesilate	Calcium Dobesilate
+calcium folinate	Calcium Folinate
+calcium gluconate	Calcium Gluconate
+calcium lactate	Calcium Lactate
+calcium lactate gluconate	Calcium Lactate Gluconate
+calcium leucovorin	Calcium Leucovorin
+calcium orotate	Calcium Orotate
+calcium pantothenate	Calcium Pantothenate
+calcium polystyrene sulfonate	Calcium Polystyrene Sulfonate
+calcium polystyrene sulphonate	Calcium Polystyrene Sulphonate
+calendula officinalis	Calendula Officinalis
+camphor	Camphor
+camylofin	Camylofin
+canagliflozin	Canagliflozin
+candesartan	Candesartan
+candesartan cilexetil	Candesartan
+capecitabine	Capecitabine
+capreomycin	Capreomycin
+capric triglyceride	Capric Triglyceride
+capsaicin	Capsaicin
+capsaicin based rubefacients	Capsaicin Based Rubefacients
+capsicum	Capsicum
+captopril	Captopril
+carbamazepine	Carbamazepine
+carbazochrome	Carbazochrome
+carbetocin	Carbetocin
+carbidopa	Carbidopa
+carbimazole	Carbimazole
+carbinoxamine	Carbinoxamine
+carbocisteine	Carbocisteine
+carbomer	Carbomer
+carbonyl iron	Carbonyl Iron
+carboplatin	Carboplatin
+carboprost	Carboprost
+carboxymethylcellulose	Carboxymethylcellulose
+carfilzomib	Carfilzomib
+carica papaya leaf extract	Carica Papaya Leaf Extract
+cariprazine	Cariprazine
+carisoprodol	Carisoprodol
+carmellose	Carmellose
+carmustine	Carmustine
+caroverine	Caroverine
+carprofen	Carprofen
+carvedilol	Carvedilol
+cascara sagrada	Cascara Sagrada
+casirivimab	Casirivimab
+caspofungin	Caspofungin
+cefaclor	Cefaclor
+cefadroxil	Cefadroxil
+cefalexin	Cefalexin
+cefazolin	Cefazolin
+cefdinir	Cefdinir
+cefditoren	Cefditoren
+cefepime	Cefepime
+cefetamet	Cefetamet
+cefixime	Cefixime
+cefoperazone	Cefoperazone
+cefotaxime	Cefotaxime
+cefoxitin	Cefoxitin
+cefpirome	Cefpirome
+cefpodoxime	Cefpodoxime
+cefprozil	Cefprozil
+ceftazidime	Ceftazidime
+ceftazidime pentahydrate	Ceftazidime Pentahydrate
+ceftibuten	Ceftibuten
+ceftizoxime	Ceftizoxime
+ceftriaxone	Ceftriaxone
+cefuroxime	Cefuroxime
+celecoxib	Celecoxib
+celiprolol	Celiprolol
+centchroman	Centchroman
+centella asiatica	Centella Asiatica
+cephalexin	Cefalexin
+cephradine	Cephradine
+cerebroprotein hydrolysate	Cerebroprotein Hydrolysate
+ceritinib	Ceritinib
+cetalkonium	Cetalkonium
+cetilistat	Cetilistat
+cetirizine	Cetirizine
+cetrimide	Cetrimide
+cetrorelix	Cetrorelix
+cetuximab	Cetuximab
+chebulic	Chebulic
+chebulic myrobalan	Chebulic Myrobalan
+chirata	Chirata
+chlorambucil	Chlorambucil
+chloramphenicol	Chloramphenicol
+chlorbutol	Chlorbutol
+chlordiazepoxide	Chlordiazepoxide
+chlorhexidine	Chlorhexidine
+chlorhexidine gluconate	Chlorhexidine Gluconate
+chlormezanone	Chlormezanone
+chlorobutanol	Chlorobutanol
+chlorocresol	Chlorocresol
+chloroquine	Chloroquine
+chlorothiazide	Chlorothiazide
+chloroxylenol	Chloroxylenol
+chlorphenamine	Chlorpheniramine
+chlorpheniramine	Chlorpheniramine
+chlorpromazine	Chlorpromazine
+chlorpropamide	Chlorpropamide
+chlorthalidone	Chlorthalidone
+chlorzoxazone	Chlorzoxazone
+cholera saline	Cholera Saline
+cholestyramine	Cholestyramine
+choline	Choline
+choline fenofibrate	Choline Fenofibrate
+choline salicylate	Choline Salicylate
+choline theophyllinate	Choline Theophyllinate
+chondroitin	Chondroitin
+choriogonadotropin alpha	Choriogonadotropin Alpha
+chromium picolinate	Chromium Picolinate
+ciclesonide	Ciclesonide
+ciclopirox	Ciclopirox
+ciclopirox olamine	Ciclopirox Olamine
+ciclosporin	Ciclosporin
+cilastatin	Cilastatin
+cilnidipine	Cilnidipine
+cilostazol	Cilostazol
+cimetidine	Cimetidine
+cinacalcet	Cinacalcet
+cinchocaine	Cinchocaine
+cinitapride	Cinitapride
+cinnamomum	Cinnamomum
+cinnarizine	Cinnarizine
+ciprofibrate	Ciprofibrate
+ciprofloxacin	Ciprofloxacin
+cisapride	Cisapride
+cisatracurium	Cisatracurium
+cisplatin	Cisplatin
+citalopram	Citalopram
+citicoline	Citicoline
+citric acid	Citric Acid
+clarithromycin	Clarithromycin
+clascoterone	Clascoterone
+clavulanate	Clavulanic Acid
+clavulanic acid	Clavulanic Acid
+clemastine	Clemastine
+clidinium	Clidinium
+climbazole	Climbazole
+clindamycin	Clindamycin
+clinidipine	Clinidipine
+clioquinol	Clioquinol
+clobazam	Clobazam
+clobetasol	Clobetasol
+clobetasone	Clobetasone
+clobetasone butyrate	Clobetasone Butyrate
+clofazimine	Clofazimine
+clomiphene	Clomiphene
+clomipramine	Clomipramine
+clonazepam	Clonazepam
+clonidine	Clonidine
+clopidogrel	Clopidogrel
+clopidogrel bisulphate	Clopidogrel Bisulphate
+clotrimazole	Clotrimazole
+clove oil	Clove Oil
+cloxacillin	Cloxacillin
+clozapine	Clozapine
+coagulation factor viia	Coagulation Factor Viia
+coal tar	Coal Tar
+cod liver oil	Cod Liver Oil
+codeine	Codeine
+coenzyme q10	Coenzyme Q10
+colchicine	Colchicine
+colecalciferol	Colecalciferol
+colistimethate	Colistimethate
+colistin	Colistin
+collagen peptide	Collagen Peptide
+colloidal bismuth subcitrate	Colloidal Bismuth Subcitrate
+colostrum	Colostrum
+compound asparagus	Compound Asparagus
+conjugated estrogen	Conjugated Estrogen
+conjugated estrogens	Conjugated Estrogens
+copper peptide	Copper Peptide
+cortisone	Cortisone
+covid vaccine	Covid Vaccine
+crisaborole	Crisaborole
+crizotinib	Crizotinib
+crotamiton	Crotamiton
+curcuma longa	Curcuma Longa
+curcuminoids	Curcuminoids
+cyanocobalamin	Cyanocobalamin
+cyclandelate	Cyclandelate
+cyclizine	Cyclizine
+cyclobenzaprine	Cyclobenzaprine
+cyclopentolate	Cyclopentolate
+cyclophosphamide	Cyclophosphamide
+cycloserine	Cycloserine
+cyclosporine	Cyclosporine
+cyproheptadine	Cyproheptadine
+cyproterone	Cyproterone
+cytarabine	Cytarabine
+d-chiro inositol	D-Chiro Inositol
+d-chiro-inositol	D-Chiro-Inositol
+d-panthenol	D-Panthenol
+d-sorbitol	D-Sorbitol
+dabigatran	Dabigatran
+dabigatran etexilate	Dabigatran
+dacarbazine	Dacarbazine
+daclatasvir	Daclatasvir
+dacomitinib	Dacomitinib
+dactinomycin	Dactinomycin
+dalteparin	Dalteparin
+danazol	Danazol
+dantrolene	Dantrolene
+dapagliflozin	Dapagliflozin
+dapagliflozin propanediol	Dapagliflozin
+dapoxetine	Dapoxetine
+dapsone	Dapsone
+daptomycin	Daptomycin
+darbepoetin alfa	Darbepoetin Alfa
+darifenacin	Darifenacin
+darunavir	Darunavir
+dasamularista	Dasamularista
+dasatinib	Dasatinib
+date palm	Date Palm
+datura	Datura
+daunorubicin	Daunorubicin
+deca peptide	Deca Peptide
+decitabine	Decitabine
+deferasirox	Deferasirox
+deferiprone	Deferiprone
+deferoxamine	Deferoxamine
+deflazacort	Deflazacort
+degarelix	Degarelix
+dehydroepiandrosterone	Dehydroepiandrosterone
+delafloxacin	Delafloxacin
+denosumab	Denosumab
+dequalinium	Dequalinium
+desipramine	Desipramine
+desloratadine	Desloratadine
+desmopressin	Desmopressin
+desogestrel	Desogestrel
+desonide	Desonide
+desoximetasone	Desoximetasone
+desvenlafaxine	Desvenlafaxine
+dexamethasone	Dexamethasone
+dexchlorpheniramine	Dexchlorpheniramine
+dexibuprofen	Dexibuprofen
+dexketoprofen	Dexketoprofen
+dexlansoprazole	Dexlansoprazole
+dexmedetomidine	Dexmedetomidine
+dexpanthenol	Dexpanthenol
+dexrabeprazole	Dexrabeprazole
+dextran	Dextran
+dextromethorphan	Dextromethorphan
+dextropropoxyphene	Dextropropoxyphene
+dextrose	Dextrose
+diacerein	Diacerein
+diatrizoic acid	Diatrizoic Acid
+diazepam	Diazepam
+diazoxide	Diazoxide
+dichlorobenzyl alcohol	Dichlorobenzyl Alcohol
+diclofenac	Diclofenac
+diclofenac diethylamine	Diclofenac Diethylamine
+dicloxacillin	Dicloxacillin
+dicyclomine	Dicyclomine
+dicycloverine	Dicycloverine
+didanosine	Didanosine
+dienogest	Dienogest
+diethylcarbamazine	Diethylcarbamazine
+diflorasone diacetate	Diflorasone Diacetate
+difluprednate	Difluprednate
+digoxin	Digoxin
+dihydralazine	Dihydralazine
+dihydroergotamine	Dihydroergotamine
+dill oil	Dill Oil
+diloxanide	Diloxanide
+diloxanide furoate	Diloxanide Furoate
+diltiazem	Diltiazem
+dimenhydrinate	Dimenhydrinate
+dimethicone	Dimethicone
+dimethindene	Dimethindene
+dimethyl	Dimethyl
+dinoprostone	Dinoprostone
+diosmin	Diosmin
+dioxybenzone	Dioxybenzone
+diphenhydramine	Diphenhydramine
+diphenoxylate	Diphenoxylate
+diphtheria immune globulin	Diphtheria Immune Globulin
+diphtheria toxoid	Diphtheria Toxoid
+dipyridamole	Dipyridamole
+disodium edetate	Disodium Edetate
+disodium hydrogen	Disodium Hydrogen
+disopyramide	Disopyramide
+disulfiram	Disulfiram
+dithranol	Dithranol
+divalproex	Divalproex
+dobutamine	Dobutamine
+docetaxel	Docetaxel
+docosahexanoic acid	Docosahexanoic Acid
+docusate	Docusate
+dolutegravir	Dolutegravir
+domperidone	Domperidone
+donepezil	Donepezil
+dopamine	Dopamine
+doripenem	Doripenem
+dorzolamide	Dorzolamide
+dosulepin	Dosulepin
+doxazosin	Doxazosin
+doxepin	Doxepin
+doxofylline	Doxofylline
+doxophylline	Doxophylline
+doxorubicin	Doxorubicin
+doxycycline	Doxycycline
+doxylamine	Doxylamine
+droperidol	Droperidol
+drospirenone	Drospirenone
+drotaverine	Drotaverine
+dulaglutide	Dulaglutide
+duloxetine	Duloxetine
+dutasteride	Dutasteride
+dydrogesterone	Dydrogesterone
+ebastine	Ebastine
+eberconazole	Eberconazole
+echinacea	Echinacea
+econazole	Econazole
+edaravone	Edaravone
+edible pine	Edible Pine
+efavirenz	Efavirenz
+eflornithine	Eflornithine
+efonidipine	Efonidipine
+eicosapentaenoic acid	Eicosapentaenoic Acid
+elagolix	Elagolix
+elemental calcium	
+elemental iron	
+elemental zinc	
+eltrombopag	Eltrombopag
+eltrombopag olamine	Eltrombopag Olamine
+eluxadoline	Eluxadoline
+emblic myrobalan	Emblic Myrobalan
+emblica officinalis	Emblica Officinalis
+empagliflozin	Empagliflozin
+emtricitabine	Emtricitabine
+enalapril	Enalapril
+encephalitis vaccine	Encephalitis Vaccine
+enclomiphene	Enclomiphene
+enoxaparin	Enoxaparin
+entacapone	Entacapone
+entecavir	Entecavir
+enzalutamide	Enzalutamide
+epalrestat	Epalrestat
+eperisone	Eperisone
+ephedrine	Ephedrine
+epinastine	Epinastine
+epinephrine	Epinephrine
+epirubicin	Epirubicin
+eplerenone	Eplerenone
+epoetin beta	Epoetin Beta
+eprosartan	Eprosartan
+epsilon aminocaproic acid	Epsilon Aminocaproic Acid
+eptifibatide	Eptifibatide
+equine rabies immunoglobulin	Equine Rabies Immunoglobulin
+erdosteine	Erdosteine
+ergocalciferol	Ergocalciferol
+ergometrine	Ergometrine
+ergotamine	Ergotamine
+eribulin	Eribulin
+erlotinib	Erlotinib
+ertapenem	Ertapenem
+ertugliflozin	Ertugliflozin
+erythromycin	Erythromycin
+erythropoietin	Erythropoietin
+erythropoietin alfa	Erythropoietin Alfa
+escitalopram	Escitalopram
+esculin	Esculin
+eslicarbazepine	Eslicarbazepine
+esmolol	Esmolol
+esomeprazole	Esomeprazole
+estradiol	Estradiol
+estramustine	Estramustine
+estriol	Estriol
+eszopiclone	Eszopiclone
+etanercept	Etanercept
+ethambutol	Ethambutol
+ethamsylate	Ethamsylate
+ethinyl estradiol	Ethinyl Estradiol
+ethionamide	Ethionamide
+ethosuximide	Ethosuximide
+ethyl alcohol	Ethyl Alcohol
+ethyl butylacetylaminopropionate	Ethyl Butylacetylaminopropionate
+ethylhexyl methoxycinnamate	Ethylhexyl Methoxycinnamate
+ethylmorphine	Ethylmorphine
+etidronate	Etidronate
+etizolam	Etizolam
+etodolac	Etodolac
+etofylline	Etofylline
+etomidate	Etomidate
+etophylline	Etofylline
+etoposide	Etoposide
+etoricoxib	Etoricoxib
+eucalyptol	Eucalyptol
+eucalyptus oil	Eucalyptus Oil
+euphorbia prostrata extract	Euphorbia Prostrata Extract
+evening primrose oil	Evening Primrose Oil
+everolimus	Everolimus
+evogliptin	Evogliptin
+exemestane	Exemestane
+exenatide	Exenatide
+ezetimibe	Ezetimibe
+famciclovir	Famciclovir
+famotidine	Famotidine
+faropenem	Faropenem
+favipiravir	Favipiravir
+febuxostat	Febuxostat
+felodipine	Felodipine
+fennel oil	Fennel Oil
+fenofibrate	Fenofibrate
+fenoprofen	Fenoprofen
+fenoverine	Fenoverine
+fenpiverinium	Fenpiverinium
+fentanyl	Fentanyl
+fenticonazole	Fenticonazole
+feracrylum	Feracrylum
+fermented soy	Fermented Soy
+ferric	
+ferric carboxymaltose	Ferric Carboxymaltose
+ferric derisomaltose	Ferric Derisomaltose
+ferric oxide	
+ferric pyrophosphate	Ferric Pyrophosphate
+ferrous ascorbate	Ferrous Ascorbate
+ferrous bisglycinate	Ferrous Bisglycinate
+ferrous gluconate	Ferrous Gluconate
+ferrous sulfate	Ferrous Sulfate
+ferrous sulphate	Ferrous Sulfate
+fexofenadine	Fexofenadine
+fibrinogen	Fibrinogen
+filgrastim	Filgrastim
+fimasartan	Fimasartan
+finasteride	Finasteride
+finerenone	Finerenone
+fishar	Fishar
+flavoxate	Flavoxate
+flaxseed oil	Flaxseed Oil
+flecainide	Flecainide
+flibanserin	Flibanserin
+flucloxacillin	Flucloxacillin
+fluconazole	Fluconazole
+flucytosine	Flucytosine
+fludarabine	Fludarabine
+fludrocortisone	Fludrocortisone
+flumetasone pivalate	Flumetasone Pivalate
+flunarizine	Flunarizine
+fluocinolone acetonide	Fluocinolone Acetonide
+fluocinonide	Fluocinonide
+fluorescein	Fluorescein
+fluormetholone	Fluormetholone
+fluorometholone	Fluorometholone
+fluorouracil	Fluorouracil
+fluoxetine	Fluoxetine
+flupenthixol	Flupenthixol
+flupentixol	Flupentixol
+fluphenazine	Fluphenazine
+fluphenazine decanoate	Fluphenazine Decanoate
+flupirtine	Flupirtine
+flurazepam	Flurazepam
+flurbiprofen	Flurbiprofen
+flutamide	Flutamide
+fluticasone	Fluticasone
+fluticasone furoate	Fluticasone Furoate
+fluvastatin	Fluvastatin
+fluvoxamine	Fluvoxamine
+folic acid	Folic Acid
+follicle stimulating hormone	Follicle Stimulating Hormone
+follitropin alfa	Follitropin Alfa
+follitropin beta	Follitropin Beta
+fondaparinux	Fondaparinux
+formoterol	Formoterol
+fosaprepitant	Fosaprepitant
+fosfomycin	Fosfomycin
+fosfomycin trometamol	Fosfomycin Trometamol
+fosinopril	Fosinopril
+fosphenytoin	Fosphenytoin
+framycetin	Framycetin
+fructo oligosaccharide	Fructo Oligosaccharide
+frusemide	Furosemide
+fucidic acid	Fucidic Acid
+fulvestrant	Fulvestrant
+furazolidone	Furazolidone
+furosemide	Furosemide
+fusidic acid	Fusidic Acid
+gabapentin	Gabapentin
+gadodiamide	Gadodiamide
+gadoversetamide	Gadoversetamide
+galangal	Galangal
+galantamine	Galantamine
+gamma benzene hexachloride	Gamma Benzene Hexachloride
+ganciclovir	Ganciclovir
+garlic oil	Garlic Oil
+garlitab	Garlitab
+gatifloxacin	Gatifloxacin
+gaultheria	Gaultheria
+gefitinib	Gefitinib
+gelsemium sempervirens	Gelsemium Sempervirens
+gemcitabine	Gemcitabine
+gemfibrozil	Gemfibrozil
+gemifloxacin	Gemifloxacin
+gentamicin	Gentamicin
+gentian violet	Gentian Violet
+geothermal water	Geothermal Water
+gestodene	Gestodene
+ginkgo biloba	Ginkgo Biloba
+glatiramer	Glatiramer
+glecaprevir	Glecaprevir
+glibenclamide	Glibenclamide
+gliclazide	Gliclazide
+glimepiride	Glimepiride
+glipizide	Glipizide
+glucagon	Glucagon
+glucosamine	Glucosamine
+glutathione	Glutathione
+glyburide	Glyburide
+glycerin	Glycerin
+glycerine	Glycerine
+glycerol	Glycerol
+glycine	Glycine
+glycopyrrolate	Glycopyrrolate
+glycopyrronium	Glycopyrronium
+gnaphalium	Gnaphalium
+golimumab	Golimumab
+goserelin	Goserelin
+gramacidin	Gramacidin
+gramicidin	Gramicidin
+granisetron	Granisetron
+granulocyte colony stimulating factor	Granulocyte Colony Stimulating Factor
+griseofulvin	Griseofulvin
+guaifenesin	Guaifenesin
+guaiphenasine	Guaiphenasine
+guanfacine	Guanfacine
+guggul	Guggul
+habb-e-nishat	Habb-E-Nishat
+haemophilus influenzae type b vaccine	Haemophilus Influenzae Type B Vaccine
+haemophilus type b conjugate vaccine	Haemophilus Type B Conjugate Vaccine
+halazone	Halazone
+halcinonide	Halcinonide
+halobetasol	Halobetasol
+halometasone	Halometasone
+haloperidol	Haloperidol
+haloperidol decanoate	Haloperidol Decanoate
+halothane	Halothane
+hazmina	Hazmina
+hemocoagulase	Hemocoagulase
+henbane	Henbane
+heparin	Heparin
+hepatitis a vaccine	Hepatitis A Vaccine
+hepatitis b immune globulin	Hepatitis B Immune Globulin
+hepatitis b vaccine	Hepatitis B Vaccine
+herbal cough	Herbal Cough
+herbal gastric preparation	Herbal Gastric Preparation
+herbal multivitamin	Herbal Multivitamin
+hesperidin	Hesperidin
+hingastak churna	Hingastak Churna
+homatropine	Homatropine
+human anti-d immunoglobulins	Human Anti-D Immunoglobulins
+human chorionic gonadotrophin	Human Chorionic Gonadotrophin
+human chorionic gonadotropin	Human Chorionic Gonadotropin
+human gamma globulin	Human Gamma Globulin
+human hepatitis b immunoglobulin	Human Hepatitis B Immunoglobulin
+human immunoglobulin-g	Human Immunoglobulin-G
+human insulin	Human Insulin
+human menopausal gonadotrophin	Human Menopausal Gonadotrophin
+human milk based amino acid	Human Milk Based Amino Acid
+human normal immunoglobulin	Human Normal Immunoglobulin
+human papillomavirus bivalent	Human Papillomavirus Bivalent
+human papillomavirus quadrivalent	Human Papillomavirus Quadrivalent
+human rabies immunoglobulin	Human Rabies Immunoglobulin
+human tetanus immunoglobulin	Human Tetanus Immunoglobulin
+hyaluronic acid	Hyaluronic Acid
+hyaluronidase	Hyaluronidase
+hydralazine	Hydralazine
+hydrochlorothiazide	Hydrochlorothiazide
+hydrocodone	Hydrocodone
+hydrocortisone	Hydrocortisone
+hydrocortisone butyrate	Hydrocortisone Butyrate
+hydrogen peroxide	Hydrogen Peroxide
+hydromorphone	Hydromorphone
+hydroquinone	Hydroquinone
+hydrotalcite	Hydrotalcite
+hydroxocobalamin	Hydroxocobalamin
+hydroxychloroquine	Hydroxychloroquine
+hydroxyethyl cellulose	Hydroxyethyl Cellulose
+hydroxyethyl starch	Hydroxyethyl Starch
+hydroxyprogesterone	Hydroxyprogesterone
+hydroxyprogesterone caproate	Hydroxyprogesterone Caproate
+hydroxypropyl methylcellulose	Hydroxypropyl Methylcellulose
+hydroxypropylmethylcellulose	Hydroxypropylmethylcellulose
+hydroxyurea	Hydroxyurea
+hydroxyzine	Hydroxyzine
+hylan g-f	Hylan G-F
+hyoscine	Hyoscine
+hyoscine butylbromide	Hyoscine Butylbromide
+hyoscyamine	Hyoscyamine
+hyoscyamus niger	Hyoscyamus Niger
+hypromellose	Hypromellose
+ibandronic acid	Ibandronic Acid
+ibrutinib	Ibrutinib
+ibuprofen	Ibuprofen
+idarubicin	Idarubicin
+idebenone	Idebenone
+idoxuridine	Idoxuridine
+ifosfamide	Ifosfamide
+iguratimod	Iguratimod
+ilaprazole	Ilaprazole
+iloperidone	Iloperidone
+imatinib	Imatinib
+imdevimab	Imdevimab
+imipenem	Imipenem
+imipramine	Imipramine
+imiquimod	Imiquimod
+inactivated hepatitis a vaccine	Inactivated Hepatitis A Vaccine
+inactivated influenza vaccine	Inactivated Influenza Vaccine
+inactivated polio vaccine	Inactivated Polio Vaccine
+indacaterol	Indacaterol
+indapamide	Indapamide
+indian dill	Indian Dill
+indinavir	Indinavir
+indomethacin	Indomethacin
+infliximab	Infliximab
+inositol nicotinate	Inositol Nicotinate
+insulin aspart	Insulin Aspart
+insulin aspart premixed	Insulin Aspart Premixed
+insulin aspart protamine	Insulin Aspart Protamine
+insulin degludec	Insulin Degludec
+insulin detemir	Insulin Detemir
+insulin glargine	Insulin Glargine
+insulin glulisine	Insulin Glulisine
+insulin human	Insulin Human
+insulin isophane	Insulin Isophane
+insulin lispro	Insulin Lispro
+insulin lispro protamine	Insulin Lispro Protamine
+interferon alfa-2a	Interferon Alfa-2A
+interferon alpha 2a	Interferon Alpha 2A
+interferon alpha 2b	Interferon Alpha 2B
+interferon beta-1a	Interferon Beta-1A
+intravenous fat emulsion	Intravenous Fat Emulsion
+invert sugar	Invert Sugar
+iodixanol	Iodixanol
+iohexol	Iohexol
+iopamidol	Iopamidol
+iopromide	Iopromide
+ipratropium	Ipratropium
+irbesartan	Irbesartan
+irinotecan	Irinotecan
+iron	
+iron hydroxide polymaltose	Iron Hydroxide Polymaltose
+iron isomaltoside	Iron Isomaltoside
+iron oxide	
+iron oxides	
+iron polymaltose complex	Iron Polymaltose Complex
+iron sucrose	Iron Sucrose
+isoflurane	Isoflurane
+isoniazid	Isoniazid
+isophane insulin human	Isophane Insulin Human
+isoprenaline	Isoprenaline
+isopropamide	Isopropamide
+isopropyl alcohol	Isopropyl Alcohol
+isoproterenol	Isoproterenol
+isosorbide dinitrate	Isosorbide Dinitrate
+isosorbide mononitrate	Isosorbide Mononitrate
+isotretinoin	Isotretinoin
+isoxsuprine	Isoxsuprine
+ispaghula	Ispaghula
+ispaghula husk	Ispaghula Husk
+ispaghula seed	Ispaghula Seed
+isradipine	Isradipine
+itopride	Itopride
+itraconazole	Itraconazole
+ivabradine	Ivabradine
+ivermectin	Ivermectin
+jadwar	Jadwar
+jamani arka	Jamani Arka
+jeerakaddarishta carminative	Jeerakaddarishta Carminative
+jinsin	Jinsin
+jirakaddarista	Jirakaddarista
+jogaraj guggulu	Jogaraj Guggulu
+jouban satadal	Jouban Satadal
+kabid nawshadri	Kabid Nawshadri
+kanamycin	Kanamycin
+ketamine	Ketamine
+ketoconazole	Ketoconazole
+ketoprofen	Ketoprofen
+ketorolac	Ketorolac
+ketotifen	Ketotifen
+khakshi	Khakshi
+kojic acid	Kojic Acid
+kusta qalyee	Kusta Qalyee
+l glutathione reduced	L Glutathione Reduced
+l-alanyl-l-glutamine	L-Alanyl-L-Glutamine
+l-arginine	L-Arginine
+l-carnitine l-tartrate	L-Carnitine L-Tartrate
+l-glutamate	L-Glutamate
+l-lysine	L-Lysine
+l-methyl folate	L-Methyl Folate
+l-ornithine l-aspartate	L-Ornithine L-Aspartate
+labetalol	Labetalol
+lacidipine	Lacidipine
+lacosamide	Lacosamide
+lactase	Lactase
+lactic acid	Lactic Acid
+lactic acid bacillus	Lactic Acid Bacillus
+lactitol	Lactitol
+lacto bacillus rhamnosus	Lacto Bacillus Rhamnosus
+lactobacillus	Lactobacillus
+lactobacillus acidophilus	Lactobacillus Acidophilus
+lactobacillus rhamnosus gg	Lactobacillus Rhamnosus Gg
+lactobacillus sporogenes	Lactobacillus Sporogenes
+lactulose	Lactulose
+lafutidine	Lafutidine
+lamivudine	Lamivudine
+lamotrigine	Lamotrigine
+lansoprazole	Lansoprazole
+lanthanum carbonate	Lanthanum Carbonate
+lapatinib	Lapatinib
+larotrectinib	Larotrectinib
+lasmiditan hemisuccinate	Lasmiditan Hemisuccinate
+latanoprost	Latanoprost
+lecithin	Lecithin
+ledipasvir	Ledipasvir
+leflunomide	Leflunomide
+lenalidomide	Lenalidomide
+lenograstim	Lenograstim
+lenvatinib	Lenvatinib
+lercanidipine	Lercanidipine
+letrozole	Letrozole
+leuprolide	Leuprolide
+leuprorelin	Leuprorelin
+levamisole	Levamisole
+levetiracetam	Levetiracetam
+levo-carnitine	Levo-Carnitine
+levobunolol	Levobunolol
+levobupivacaine	Levobupivacaine
+levocarnitine	Levocarnitine
+levocetirizine	Levocetirizine
+levocloperastine	Levocloperastine
+levodopa	Levodopa
+levodropropizine	Levodropropizine
+levofloxacin	Levofloxacin
+levomefolate	Levomefolate
+levomenthol	Levomenthol
+levomilnacipran	Levomilnacipran
+levonorgestrel	Levonorgestrel
+levosalbutamol	Levosalbutamol
+levosimendan	Levosimendan
+levosulpiride	Levosulpiride
+levothyroxine	Levothyroxine
+licorice	Licorice
+lidocaine	Lidocaine
+lifitegrast	Lifitegrast
+light liquid paraffin	Light Liquid Paraffin
+lignocaine	Lidocaine
+linagliptin	Linagliptin
+lincomycin	Lincomycin
+lindane	Lindane
+linezolid	Linezolid
+linseed oil	Linseed Oil
+liothyronine	Liothyronine
+liposomal amphotericin	Liposomal Amphotericin
+liquid paraffin	Liquid Paraffin
+liquid sugar	Liquid Sugar
+liquorice	Liquorice
+liraglutide	Liraglutide
+lisinopril	Lisinopril
+lithium carbonate	Lithium Carbonate
+lomefloxacin	Lomefloxacin
+lomustine	Lomustine
+long pepper	Long Pepper
+loperamide	Loperamide
+lopinavir	Lopinavir
+loratadine	Loratadine
+lorazepam	Lorazepam
+lorlatinib	Lorlatinib
+lornoxicam	Lornoxicam
+losartan	Losartan
+loteprednol etabonate	Loteprednol Etabonate
+lovastatin	Lovastatin
+loxapine	Loxapine
+lubiprostone	Lubiprostone
+luliconazole	Luliconazole
+lumefantrine	Lumefantrine
+lurasidone	Lurasidone
+lutein	Lutein
+lutropin alfa	Lutropin Alfa
+lycopene	Lycopene
+lymecycline	Lymecycline
+lynestrenol	Lynestrenol
+lyophilized bacterial lysate	Lyophilized Bacterial Lysate
+lysine	Lysine
+mace arillus	Mace Arillus
+macitentan	Macitentan
+macrogol	Macrogol
+magaldrate	Magaldrate
+magnesium bisglycinate	Magnesium Bisglycinate
+magnesium citrate	Magnesium Citrate
+magnesium hydroxide	Magnesium Hydroxide
+magnesium oxide	Magnesium Oxide
+magnesium sulfate	Magnesium Sulfate
+magnesium sulfate heptahydrate	Magnesium Sulfate Heptahydrate
+magnesium sulphate	Magnesium Sulphate
+magnesium trisilicate	Magnesium Trisilicate
+magnesium valproate	Magnesium Valproate
+mahadrakkharist	Mahadrakkharist
+malus sylvestris	Malus Sylvestris
+mannitol	Mannitol
+maprotiline	Maprotiline
+marham kharish	Marham Kharish
+marine collagen	Marine Collagen
+marwareedi	Marwareedi
+mastic tree	Mastic Tree
+measles and rubella	Measles And Rubella
+measles vaccine	Measles Vaccine
+mebendazole	Mebendazole
+mebeverine	Mebeverine
+mebhydrolin napadisylate	Mebhydrolin Napadisylate
+meclizine	Meclizine
+mecobalamin	Methylcobalamin
+medroxyprogesterone	Medroxyprogesterone
+mefenamic acid	Mefenamic Acid
+mefloquine	Mefloquine
+megestrol	Megestrol
+melaleuca alternifolia oil	Melaleuca Alternifolia Oil
+melatonin	Melatonin
+melitracen	Melitracen
+meloxicam	Meloxicam
+melphalan	Melphalan
+memantine	Memantine
+menadione	Menadione
+menaquinone-7	Menaquinone-7
+meningococcal conjugate vaccine	Meningococcal Conjugate Vaccine
+meningococcal polysaccharide vaccine	Meningococcal Polysaccharide Vaccine
+meningococcal vaccine	Meningococcal Vaccine
+menotrophin	Menotrophin
+mentha	Mentha
+menthol	Menthol
+mephenesin	Mephenesin
+mephentermine	Mephentermine
+mepyramine	Mepyramine
+mercaptopurine	Mercaptopurine
+meropenem	Meropenem
+mesalazine	Mesalazine
+mesna	Mesna
+mesterolone	Mesterolone
+metadoxine	Metadoxine
+metamizole	Metamizole
+metaxalone	Metaxalone
+metformin	Metformin
+methadone	Methadone
+methazolamide	Methazolamide
+methdilazine	Methdilazine
+methenamine	Methenamine
+methenamine hippurate	Methenamine Hippurate
+methimazole	Methimazole
+methocarbamol	Methocarbamol
+methotrexate	Methotrexate
+methoxsalen	Methoxsalen
+methoxy polyethylene glycol-epoetin beta	Methoxy Polyethylene Glycol-Epoetin Beta
+methyl salicylate	Methyl Salicylate
+methyl sulfonyl methane	Methyl Sulfonyl Methane
+methylcobalamin	Methylcobalamin
+methyldopa	Methyldopa
+methylergometrine	Methylergometrine
+methylergonovine	Methylergonovine
+methylphenidate	Methylphenidate
+methylpolysiloxane	Methylpolysiloxane
+methylprednisolone	Methylprednisolone
+methylprednisolone sodium succcinate	Methylprednisolone Sodium Succcinate
+methyltestosterone	Methyltestosterone
+metoclopramide	Metoclopramide
+metolazone	Metolazone
+metoprolol	Metoprolol
+metronidazole	Metronidazole
+mexiletine	Mexiletine
+mianserin	Mianserin
+micafungin	Micafungin
+miconazole	Miconazole
+micronised diosmin	Micronised Diosmin
+midazolam	Midazolam
+midodrine	Midodrine
+mifepristone	Mifepristone
+miglitol	Miglitol
+milk of magnesia	Milk Of Magnesia
+milnacipran	Milnacipran
+milrinone	Milrinone
+miltefosine	Miltefosine
+minocycline	Minocycline
+minoxidil	Minoxidil
+mint oil	Mint Oil
+mirabegron	Mirabegron
+mirtazapine	Mirtazapine
+misoprostol	Misoprostol
+mitomycin	Mitomycin
+mitoxantrone	Mitoxantrone
+mizolastine	Mizolastine
+moclobemide	Moclobemide
+modafinil	Modafinil
+molnupiravir	Molnupiravir
+mometasone	Mometasone
+mometasone furoate	Mometasone Furoate
+monjistha	Monjistha
+monobenzone	Monobenzone
+monosemicarbazone adrenochrome	Monosemicarbazone Adrenochrome
+monosulfiram	Monosulfiram
+montelukast	Montelukast
+morphine	Morphine
+mosapride	Mosapride
+moxifloxacin	Moxifloxacin
+moxonidine	Moxonidine
+mucopolysaccharide polysulphate	Mucopolysaccharide Polysulphate
+multimineral	Multimineral
+multivitamin with l-lysine	Multivitamin With L-Lysine
+mumps virus vaccine	Mumps Virus Vaccine
+mumshik	Mumshik
+mupirocin	Mupirocin
+mustakarista	Mustakarista
+mycophenolate	Mycophenolate
+mycophenolate mofetil	Mycophenolate Mofetil
+mycophenolic acid	Mycophenolic Acid
+myo-inositol	Myo-Inositol
+n-acetylcarnosine	N-Acetylcarnosine
+n-butyl-2-cyanoacrylate	N-Butyl-2-Cyanoacrylate
+nab-paclitaxel	Nab-Paclitaxel
+nabayas louha herbal haematinic	Nabayas Louha Herbal Haematinic
+nabumetone	Nabumetone
+nadifloxacin	Nadifloxacin
+nadolol	Nadolol
+nadroparin	Nadroparin
+naftidrofuryl	Naftidrofuryl
+naftifine	Naftifine
+naftopidil	Naftopidil
+nalbuphine	Nalbuphine
+nalidixic acid	Nalidixic Acid
+naloxone	Naloxone
+naltrexone	Naltrexone
+nandrolone decanoate	Nandrolone Decanoate
+nandrolone phenylpropionate	Nandrolone Phenylpropionate
+naphazoline	Naphazoline
+naproxen	Naproxen
+naratriptan	Naratriptan
+natamycin	Natamycin
+nateglinide	Nateglinide
+natural medicine for diabetes	Natural Medicine For Diabetes
+nebivolol	Nebivolol
+neem	Neem
+nefopam	Nefopam
+nelfinavir	Nelfinavir
+neomycin	Neomycin
+neostigmine	Neostigmine
+neostigmine methyl	Neostigmine Methyl
+nepafenac	Nepafenac
+neratinib	Neratinib
+netarsudil	Netarsudil
+netarsudil dimesylate	Netarsudil Dimesylate
+netilmicin	Netilmicin
+nevirapine	Nevirapine
+niacinamide	Niacinamide
+nicardipine	Nicardipine
+nicergoline	Nicergoline
+nicorandil	Nicorandil
+nicotinamide	Nicotinamide
+nicotinic acid	Nicotinic Acid
+nifedipine	Nifedipine
+nigella sativa	Nigella Sativa
+nikethamide	Nikethamide
+nilotinib	Nilotinib
+nimbadi churna	Nimbadi Churna
+nimesulide	Nimesulide
+nimodipine	Nimodipine
+nintedanib	Nintedanib
+niraparib	Niraparib
+nirmatrelvir	Nirmatrelvir
+nitazoxanide	Nitazoxanide
+nitrazepam	Nitrazepam
+nitrendipine	Nitrendipine
+nitrofurantoin	Nitrofurantoin
+nitrofurantoin microcrystals	Nitrofurantoin Microcrystals
+nitrofurazone	Nitrofurazone
+nitroglycerin	Nitroglycerin
+nitroprusside	Nitroprusside
+nivolumab	Nivolumab
+nizatidine	Nizatidine
+norepinephrine	Norepinephrine
+norethindrone	Norethindrone
+norethisterone	Norethisterone
+norfloxacin	Norfloxacin
+norgestrel	Norgestrel
+nortriptyline	Nortriptyline
+noscapine	Noscapine
+nutmeg fruit	Nutmeg Fruit
+nux-vomica	Nux-Vomica
+nystatin	Nystatin
+obeticholic acid	Obeticholic Acid
+obinutuzumab	Obinutuzumab
+octenidine	Octenidine
+octinoxate	Octinoxate
+octreotide	Octreotide
+octyldimethyl	Octyldimethyl
+ofloxacin	Ofloxacin
+oil clove	Oil Clove
+oil eucalyptus	Oil Eucalyptus
+oil turpentine	Oil Turpentine
+olanzapine	Olanzapine
+olaparib	Olaparib
+oleoresin capsicum	Oleoresin Capsicum
+olmesartan	Olmesartan
+olopatadine	Olopatadine
+omalizumab	Omalizumab
+omega-3 acid ethyl esters	Omega-3 Acid Ethyl Esters
+omega-3 fatty acid	Omega-3 Fatty Acid
+omeprazole	Omeprazole
+onabotulinumtoxina	Onabotulinumtoxina
+ondansetron	Ondansetron
+opipramol	Opipramol
+oral cholera vaccine	Oral Cholera Vaccine
+oral polio vaccine	Oral Polio Vaccine
+oral rehydration salt	Oral Rehydration Salts
+oral rehydration salts	Oral Rehydration Salts
+orlistat	Orlistat
+ornidazole	Ornidazole
+ornithine	Ornithine
+orphenadrine	Orphenadrine
+oseltamivir	Oseltamivir
+osimertinib	Osimertinib
+ospemifene	Ospemifene
+otilonium	Otilonium
+oxaceprol	Oxaceprol
+oxacillin	Oxacillin
+oxaliplatin	Oxaliplatin
+oxaprozin	Oxaprozin
+oxazepam	Oxazepam
+oxcarbazepine	Oxcarbazepine
+oxetacaine	Oxetacaine
+oxiconazole	Oxiconazole
+oxybenzone	Oxybenzone
+oxybuprocaine	Oxybuprocaine
+oxybutynin	Oxybutynin
+oxychloro complex	Oxychloro Complex
+oxycodone	Oxycodone
+oxyfedrin	Oxyfedrin
+oxymetazoline	Oxymetazoline
+oxymorphone	Oxymorphone
+oxyphenbutazone	Oxyphenbutazone
+oxyphencyclimine	Oxyphencyclimine
+oxyphenonium	Oxyphenonium
+oxytetracycline	Oxytetracycline
+oxytocin	Oxytocin
+ozagrel	Ozagrel
+ozenoxacin	Ozenoxacin
+paclitaxel	Paclitaxel
+padimate	Padimate
+palbociclib	Palbociclib
+paliperidone	Paliperidone
+paliperidone palmitate	Paliperidone Palmitate
+palonosetron	Palonosetron
+pamabrom	Pamabrom
+pamidronate	Pamidronate
+panax ginseng	Panax Ginseng
+pancreatin	Pancreatin
+pancuronium	Pancuronium
+pantoprazole	Pantoprazole
+pantoprazole sodium sesquihydrate	Pantoprazole Sodium Sesquihydrate
+papaverine	Papaverine
+paracetamol	Paracetamol
+paradichlorobenzene	Paradichlorobenzene
+parecoxib	Parecoxib
+paricalcitol	Paricalcitol
+parnaparin	Parnaparin
+paromomycin	Paromomycin
+paroxetine	Paroxetine
+patrangasav	Patrangasav
+pazopanib	Pazopanib
+pechish	Pechish
+pefloxacin	Pefloxacin
+pegfilgrastim	Pegfilgrastim
+peginterferon alfa-2a	Peginterferon Alfa-2A
+pegylated erythropoietin	Pegylated Erythropoietin
+pegylated interferon alpha 2a	Pegylated Interferon Alpha 2A
+pegylated interferon alpha 2b	Pegylated Interferon Alpha 2B
+pembrolizumab	Pembrolizumab
+pemetrexed	Pemetrexed
+pemirolast	Pemirolast
+penfluridol	Penfluridol
+penicillamine	Penicillamine
+penicillin	Penicillin
+penitab	Penitab
+pentazocine	Pentazocine
+pentosan polysulfate	Pentosan Polysulfate
+pentoxifylline	Pentoxifylline
+peppermint oil	Peppermint Oil
+pepsin	Pepsin
+perampanel	Perampanel
+perilla	Perilla
+perindopril	Perindopril
+perindopril arginine	Perindopril Arginine
+perindopril erbumine	Perindopril Erbumine
+peritoneal dialysis solutions	Peritoneal Dialysis Solutions
+permethrin	Permethrin
+pertuzumab	Pertuzumab
+pethidine	Pethidine
+phenazone	Phenazone
+phenazopyridine	Phenazopyridine
+phenelzine	Phenelzine
+pheniramine	Pheniramine
+phenobarbital	Phenobarbital
+phenobarbitone	Phenobarbitone
+phenol	Phenol
+phenoxybenzamine	Phenoxybenzamine
+phenoxyethanol	Phenoxyethanol
+phenoxymethyl penicillin	Phenoxymethyl Penicillin
+phentermine	Phentermine
+phentolamine	Phentolamine
+phenyl mercuric	Phenyl Mercuric
+phenylephrine	Phenylephrine
+phenylpropanolamine	Phenylpropanolamine
+phenyramidol	Phenyramidol
+phenytoin	Phenytoin
+pholcodine	Pholcodine
+phospholipids	Phospholipids
+phytomenadione	Phytomenadione
+pibrentasvir	Pibrentasvir
+pidotimod	Pidotimod
+pilocarpine	Pilocarpine
+pimavanserin	Pimavanserin
+pimecrolimus	Pimecrolimus
+pimozide	Pimozide
+pindolol	Pindolol
+pine bark extract	Pine Bark Extract
+pioglitazone	Pioglitazone
+pipecuronium	Pipecuronium
+piper longum	Piper Longum
+piper nigrum	Piper Nigrum
+piperacillin	Piperacillin
+piperaquine	Piperaquine
+piperazine	Piperazine
+piracetam	Piracetam
+pirfenidone	Pirfenidone
+piroctone olamine	Piroctone Olamine
+piroxicam	Piroxicam
+pitavastatin	Pitavastatin
+pivmecillinam	Pivmecillinam
+pizotifen	Pizotifen
+placenta extracts	Placenta Extracts
+plerixafor	Plerixafor
+pneumococcal polysaccharide vaccine	Pneumococcal Polysaccharide Vaccine
+podophyllotoxin	Podophyllotoxin
+podophyllum resin	Podophyllum Resin
+policosanol	Policosanol
+polio vaccine	Polio Vaccine
+poliomyelitis virus type	Poliomyelitis Virus Type
+polyethylene glycol	Polyethylene Glycol
+polygeline	Polygeline
+polymixin	Polymixin
+polymyxin	Polymyxin
+polysaccharide pneumococcal vaccine	Polysaccharide Pneumococcal Vaccine
+polyvinyl alcohol	Polyvinyl Alcohol
+pomalidomide	Pomalidomide
+ponatinib	Ponatinib
+poppy seeds	Poppy Seeds
+posaconazole	Posaconazole
+potassium bicarbonate	Potassium Bicarbonate
+potassium bitartrate	Potassium Bitartrate
+potassium chloride	Potassium Chloride
+potassium citrate	Potassium Citrate
+potassium clavulanate	Clavulanic Acid
+potassium iodide	Potassium Iodide
+potassium magnesium citrate	Potassium Magnesium Citrate
+potassium nitrate	Potassium Nitrate
+povidone iodine	Povidone Iodine
+pralidoxime	Pralidoxime
+pramipexole	Pramipexole
+pramoxine	Pramoxine
+prasarani sandhan	Prasarani Sandhan
+prasugrel	Prasugrel
+pravastatin	Pravastatin
+praziquantel	Praziquantel
+prazosin	Prazosin
+precipitated sulpher	Precipitated Sulpher
+precipitated sulphur	Precipitated Sulphur
+prednisolone	Prednisolone
+prednisone	Prednisone
+pregabalin	Pregabalin
+prilocaine	Prilocaine
+primaquine	Primaquine
+primidone	Primidone
+proanthocyanidin	Proanthocyanidin
+proanthocyanidins	Proanthocyanidins
+probenecid	Probenecid
+probiotic combination	Probiotic Combination
+procainamide	Procainamide
+procaine	Procaine
+procaine penicillin	Procaine Penicillin
+procapil	Procapil
+procarbazine	Procarbazine
+prochlorperazine	Prochlorperazine
+procyclidine	Procyclidine
+progesterone	Progesterone
+proguanil	Proguanil
+promethazine	Promethazine
+promethazine theoclate	Promethazine Theoclate
+propafenone	Propafenone
+propantheline	Propantheline
+proparacaine	Proparacaine
+propofol	Propofol
+propranolol	Propranolol
+propylene glycol	Propylene Glycol
+propylthiouracil	Propylthiouracil
+protamine	Protamine
+protamine crystallised insulin aspart	Protamine Crystallised Insulin Aspart
+prothionamide	Prothionamide
+prucalopride	Prucalopride
+prulifloxacin	Prulifloxacin
+pseudoephedrine	Pseudoephedrine
+psoralen	Psoralen
+psyllium	Psyllium
+pyrantel pamoate	Pyrantel Pamoate
+pyrazinamide	Pyrazinamide
+pyridostigmine	Pyridostigmine
+pyridoxal-5-phosphate	Pyridoxal-5-Phosphate
+pyridoxamine	Pyridoxamine
+pyridoxine	Pyridoxine
+pyrimethamine	Pyrimethamine
+pyritinol	Pyritinol
+quetiapine	Quetiapine
+quinapril	Quinapril
+quinidine	Quinidine
+quinine	Quinine
+quiniodochlor	Quiniodochlor
+qurs mulayin	Qurs Mulayin
+rabeprazole	Rabeprazole
+rabies immunoglobulin	Rabies Immunoglobulin
+rabies vaccine	Rabies Vaccine
+racecadotril	Racecadotril
+racemethionine	Racemethionine
+racepinephrine	Racepinephrine
+raloxifene	Raloxifene
+raltegravir	Raltegravir
+ramelteon	Ramelteon
+ramipril	Ramipril
+ramosetron	Ramosetron
+ramucirumab	Ramucirumab
+ranibizumab	Ranibizumab
+ranitidine	Ranitidine
+ranolazine	Ranolazine
+rasagiline	Rasagiline
+rasburicase	Rasburicase
+raubasine	Raubasine
+rebamipide	Rebamipide
+reboxetine	Reboxetine
+recombinant follicle stimulating hormone	Recombinant Follicle Stimulating Hormone
+recombinant human epidermal growth factor	Recombinant Human Epidermal Growth Factor
+recombinant human erythropoietin alfa	Recombinant Human Erythropoietin Alfa
+recombinant human erythropoietin beta	Recombinant Human Erythropoietin Beta
+red clover	Red Clover
+red clover isoflavones	Red Clover Isoflavones
+regorafenib	Regorafenib
+rehmin	Rehmin
+relugolix	Relugolix
+remdesivir	Remdesivir
+remogliflozin etabonate	Remogliflozin Etabonate
+repaglinide	Repaglinide
+reserpine	Reserpine
+retapamulin	Retapamulin
+reteplase	Reteplase
+revand chini	Revand Chini
+rhubarb extract	Rhubarb Extract
+ribavirin	Ribavirin
+riboflavin	Riboflavin
+rifampicin	Rifampicin
+rifapentine	Rifapentine
+rifaximin	Rifaximin
+rilpivirine	Rilpivirine
+riluzole	Riluzole
+rimexolone	Rimexolone
+rimonabant	Rimonabant
+riociguat	Riociguat
+risedronate	Risedronate
+risperidone	Risperidone
+ritodrine	Ritodrine
+ritonavir	Ritonavir
+rituximab	Rituximab
+rivaroxaban	Rivaroxaban
+rivastigmine	Rivastigmine
+rizatriptan	Rizatriptan
+rizatriptan benzoate	Rizatriptan Benzoate
+rocuronium	Rocuronium
+rofecoxib	Rofecoxib
+roflumilast	Roflumilast
+rohitakarista	Rohitakarista
+romiplostim	Romiplostim
+ropinirole	Ropinirole
+ropivacaine	Ropivacaine
+rosehip	Rosehip
+rosiglitazone	Rosiglitazone
+rosuvastatin	Rosuvastatin
+rotavirus vaccine	Rotavirus Vaccine
+roxadustat	Roxadustat
+roxatidine	Roxatidine
+roxithromycin	Roxithromycin
+rubella vaccine	Rubella Vaccine
+rucaparib	Rucaparib
+rupatadine	Rupatadine
+rutoside	Rutoside
+ruxolitinib	Ruxolitinib
+s-amlodipine	S-Amlodipine
+s-etodolac	S-Etodolac
+s-metoprolol	S-Metoprolol
+saccharomyces boulardii	Saccharomyces Boulardii
+sacubitril	Sacubitril
+safinamide	Safinamide
+salajeet	Salajeet
+salbutamol	Salbutamol
+salep	Salep
+salicylic acid	Salicylic Acid
+salmeterol	Salmeterol
+salmeterol xinafoate	Salmeterol Xinafoate
+salmon calcitonin	Salmon Calcitonin
+salmonella typhi vaccine	Salmonella Typhi Vaccine
+salsalate	Salsalate
+salvia officinalis	Salvia Officinalis
+sand lizard	Sand Lizard
+sanjivani rasayan	Sanjivani Rasayan
+sanoon babla	Sanoon Babla
+saquinavir	Saquinavir
+saribadyarista	Saribadyarista
+satranidazole	Satranidazole
+saw palmetto	Saw Palmetto
+saxagliptin	Saxagliptin
+scopolamine	Scopolamine
+secnidazole	Secnidazole
+secukinumab	Secukinumab
+selegiline	Selegiline
+selenium	Selenium
+selexipag	Selexipag
+semaglutide	Semaglutide
+senna extract	Senna Extract
+sennosides	Sennosides
+seratrodast	Seratrodast
+serratiopeptidase	Serratiopeptidase
+sertaconazole	Sertaconazole
+sertraline	Sertraline
+sesame oil	Sesame Oil
+sevelamer	Sevelamer
+sevelamer carbonate	Sevelamer Carbonate
+sevoflurane	Sevoflurane
+sharbat amla	Sharbat Amla
+sharbat musaffi	Sharbat Musaffi
+sildenafil	Sildenafil
+silodosin	Silodosin
+silver nano particles	Silver Nano Particles
+silver sulfadiazine	Silver Sulfadiazine
+silver sulphadiazine	Silver Sulfadiazine
+silymarin	Silymarin
+simethicone	Simethicone
+simvastatin	Simvastatin
+sirolimus	Sirolimus
+sisomicin	Sisomicin
+sitagliptin	Sitagliptin
+snake venom antiserum	Snake Venom Antiserum
+sodium acetate	Sodium Acetate
+sodium alginate	Sodium Alginate
+sodium aminosalicylate	Sodium Aminosalicylate
+sodium bicarbonate	Sodium Bicarbonate
+sodium chloride	Sodium Chloride
+sodium citrate	Sodium Citrate
+sodium cromoglicate	Sodium Cromoglicate
+sodium cromoglycate	Sodium Cromoglycate
+sodium dichloroisocyanurate	Sodium Dichloroisocyanurate
+sodium dihydrogen	Sodium Dihydrogen
+sodium feredetate	Sodium Feredetate
+sodium fluoride	Sodium Fluoride
+sodium fusidate	Sodium Fusidate
+sodium hyaluronate	Sodium Hyaluronate
+sodium hypochlorite	Sodium Hypochlorite
+sodium lactate	Sodium Lactate
+sodium monofluorophosphate	Sodium Monofluorophosphate
+sodium nitroprusside	Sodium Nitroprusside
+sodium pca	Sodium Pca
+sodium picosulfate	Sodium Picosulfate
+sodium polystyrene sulfonate	Sodium Polystyrene Sulfonate
+sodium stibogluconate	Sodium Stibogluconate
+sodium succinate	Sodium Succinate
+sodium thiosulfate	Sodium Thiosulfate
+sodium valproate	Sodium Valproate
+sofosbuvir	Sofosbuvir
+solifenacin	Solifenacin
+somatostatin	Somatostatin
+somatropin	Somatropin
+sonapata	Sonapata
+sorafenib	Sorafenib
+sorafenib tosylate	Sorafenib Tosylate
+sotalol	Sotalol
+sparfloxacin	Sparfloxacin
+spectinomycin	Spectinomycin
+spiramycin	Spiramycin
+spironolactone	Spironolactone
+spirulina	Spirulina
+stabilized oxychloro	Stabilized Oxychloro
+standard cobra venom	Standard Cobra Venom
+standard common krait venom	Standard Common Krait Venom
+stanozolol	Stanozolol
+stavudine	Stavudine
+sterile water	Sterile Water
+stevia rebaudiana	Stevia Rebaudiana
+steviol glycoside	Steviol Glycoside
+streptokinase	Streptokinase
+streptomycin	Streptomycin
+strontium ranelate	Strontium Ranelate
+succinyl choline	Succinyl Choline
+sucralfate	Sucralfate
+sulbactam	Sulbactam
+sulconazole	Sulconazole
+sulfacetamide	Sulfacetamide
+sulfadiazine	Sulfadiazine
+sulfadoxine	Sulfadoxine
+sulfamethopyrazine	Sulfamethopyrazine
+sulfamethoxazole	Sulfamethoxazole
+sulfasalazine	Sulfasalazine
+sulfinpyrazone	Sulfinpyrazone
+sulfiram	Sulfiram
+sulindac	Sulindac
+sulphacetamide	Sulphacetamide
+sulphadiazine	Sulfadiazine
+sulphadoxine	Sulphadoxine
+sulphamethoxazole	Sulfamethoxazole
+sulphonated surfactant	Sulphonated Surfactant
+sulpiride	Sulpiride
+sultamicillin tosilate	Sultamicillin Tosilate
+sumatriptan	Sumatriptan
+sunitinib	Sunitinib
+super antioxidant	Super Antioxidant
+suranjan	Suranjan
+suvorexant	Suvorexant
+suxamethonium	Suxamethonium
+suzark	Suzark
+tabkheer	Tabkheer
+tacrolimus	Tacrolimus
+tadalafil	Tadalafil
+tafluprost	Tafluprost
+tamoxifen	Tamoxifen
+tamsulosin	Tamsulosin
+tannic acid	Tannic Acid
+tapentadol	Tapentadol
+tart cherry	Tart Cherry
+taurine	Taurine
+tazarotene	Tazarotene
+tazobactam	Tazobactam
+tazobactum	Tazobactam
+tea tree oil	Tea Tree Oil
+tedizolid	Tedizolid
+tegafur	Tegafur
+tegaserod	Tegaserod
+teicoplanin	Teicoplanin
+telbivudine	Telbivudine
+telmisartan	Telmisartan
+temazepam	Temazepam
+temozolomide	Temozolomide
+tenecteplase	Tenecteplase
+teneligliptin	Teneligliptin
+tenofovir	Tenofovir
+tenofovir alafenamide	Tenofovir Alafenamide
+tenofovir disoproxil	Tenofovir Disoproxil
+tenoxicam	Tenoxicam
+terazosin	Terazosin
+terbinafine	Terbinafine
+terbutaline	Terbutaline
+terconazole	Terconazole
+terfenadine	Terfenadine
+teriflunomide	Teriflunomide
+teriparatide	Teriparatide
+terlipressin	Terlipressin
+terpineol	Terpineol
+testosterone	Testosterone
+testosterone decanoate	Testosterone Decanoate
+testosterone undecanoate	Testosterone Undecanoate
+tetanus antitoxin	Tetanus Antitoxin
+tetanus toxoid	Tetanus Toxoid
+tetrabenazine	Tetrabenazine
+tetracaine	Tetracaine
+tetracycline	Tetracycline
+tetrahydrozoline	Tetrahydrozoline
+tetryzoline	Tetryzoline
+thalidomide	Thalidomide
+theophylline	Theophylline
+thiamine	Thiamine
+thiocolchicoside	Thiocolchicoside
+thiopental	Thiopental
+thioridazine	Thioridazine
+thiotepa	Thiotepa
+thrombin	Thrombin
+thymol	Thymol
+thymus vulgaris extracts	Thymus Vulgaris Extracts
+thyroxine	Thyroxine
+tiagabine	Tiagabine
+tianeptine	Tianeptine
+tiapride	Tiapride
+tibolone	Tibolone
+ticagrelor	Ticagrelor
+ticarcillin	Ticarcillin
+ticlopidine	Ticlopidine
+tiemonium methylsulphate	Tiemonium Methylsulphate
+tigecycline	Tigecycline
+tila jadeed	Tila Jadeed
+timolol	Timolol
+tinidazole	Tinidazole
+tinnevelly senna pods	Tinnevelly Senna Pods
+tioconazole	Tioconazole
+tiotropium	Tiotropium
+tirofiban	Tirofiban
+tirzepatide	Tirzepatide
+titanium dioxide	
+tizanidine	Tizanidine
+tobramycin	Tobramycin
+tocilizumab	Tocilizumab
+tocoferol	Tocopherol
+tocopherol	Tocopherol
+tocotrienol	Tocotrienol
+tofacitinib	Tofacitinib
+tofisopam	Tofisopam
+tolbutamide	Tolbutamide
+tolfenamic acid	Tolfenamic Acid
+tolnaftate	Tolnaftate
+tolperisone	Tolperisone
+tolterodine	Tolterodine
+tolvaptan	Tolvaptan
+topiramate	Topiramate
+topiroxostat	Topiroxostat
+topotecan	Topotecan
+torasemide	Torasemide
+torsemide	Torsemide
+tramadol	Tramadol
+trandolapril	Trandolapril
+tranexamic acid	Tranexamic Acid
+trastuzumab	Trastuzumab
+trastuzumab emtansine	Trastuzumab Emtansine
+travoprost	Travoprost
+trazodone	Trazodone
+trelagliptin	Trelagliptin
+tretinoin	Tretinoin
+triamcinolone	Triamcinolone
+triamcinolone acetonide	Triamcinolone Acetonide
+triamterene	Triamterene
+triazolam	Triazolam
+tricholine	Tricholine
+triclabendazole	Triclabendazole
+triclofos	Triclofos
+triclosan	Triclosan
+trifarotene	Trifarotene
+trifluoperazine	Trifluoperazine
+trifluridine	Trifluridine
+trihexyphenidyl	Trihexyphenidyl
+trimebutine	Trimebutine
+trimetazidine	Trimetazidine
+trimethoprim	Trimethoprim
+trimipramine	Trimipramine
+trioxasalen	Trioxasalen
+triprolidine	Triprolidine
+triptorelin	Triptorelin
+tropicamide	Tropicamide
+trospium	Trospium
+troxerutin	Troxerutin
+troxipide	Troxipide
+trypan blue	Trypan Blue
+trypsin	Trypsin
+trypsin chymotrypsin	Trypsin Chymotrypsin
+tto thermal toothpaste	Tto Thermal Toothpaste
+tulobuterol	Tulobuterol
+tulsi	Tulsi
+turpentine oil	Turpentine Oil
+typhoid polysaccharide vaccine	Typhoid Polysaccharide Vaccine
+ulinastatin	Ulinastatin
+ulipristal	Ulipristal
+umeclidinium	Umeclidinium
+undenatured type ii collagen	Undenatured Type Ii Collagen
+uniflexin	Uniflexin
+univestin	Univestin
+upadacitinib	Upadacitinib
+uracil	Uracil
+urea	Urea
+urofollitropin	Urofollitropin
+urokinase	Urokinase
+ursodeoxycholic acid	Ursodeoxycholic Acid
+valacyclovir	Valacyclovir
+valdecoxib	Valdecoxib
+valerian root	Valerian Root
+valethamate	Valethamate
+valganciclovir	Valganciclovir
+valproic acid	Valproic Acid
+valsartan	Valsartan
+vamin 18 novum	Vamin 18 Novum
+vancomycin	Vancomycin
+vardenafil	Vardenafil
+varenicline	Varenicline
+varicella vaccine attenuated	Varicella Vaccine Attenuated
+varicella virus vaccine	Varicella Virus Vaccine
+vasaka	Vasaka
+vasopressin	Vasopressin
+vecuronium	Vecuronium
+velpatasvir	Velpatasvir
+venetoclax	Venetoclax
+venlafaxine	Venlafaxine
+verapamil	Verapamil
+vericiguat	Vericiguat
+verteporfin	Verteporfin
+vigabatrin	Vigabatrin
+vilanterol	Vilanterol
+vilanterol trifenatate	Vilanterol Trifenatate
+vilazodone	Vilazodone
+vildagliptin	Vildagliptin
+vinblastine	Vinblastine
+vincristine	Vincristine
+vinorelbine	Vinorelbine
+vinpocetine	Vinpocetine
+virgin castor oil	Virgin Castor Oil
+vitamin	
+vitamin a	Vitamin A
+vitamin b complex	Vitamin B Complex
+vitamin b-complex	Vitamin B-Complex
+vitamin b1	Vitamin B1
+vitamin b12	Vitamin B12
+vitamin b2	Vitamin B2
+vitamin b3	Vitamin B3
+vitamin b6	Vitamin B6
+vitamin c	Vitamin C
+vitamin d	Vitamin D
+vitamin d3	Vitamin D3
+vitamin e	Vitamin E
+vitamin k	Vitamin K
+vitamin k1	Vitamin K1
+vitamin k2	Vitamin K2
+vitamine	
+vitamins	
+vitamins and minerals	Vitamins And Minerals
+voglibose	Voglibose
+voriconazole	Voriconazole
+vortioxetine	Vortioxetine
+warfarin	Warfarin
+white damar	White Damar
+white soft paraffin	White Soft Paraffin
+wool alcohol	Wool Alcohol
+xanthan gum	Xanthan Gum
+xantinol nicotinate	Xantinol Nicotinate
+xylometazoline	Xylometazoline
+yellow fever vaccine	Yellow Fever Vaccine
+yellow silk cotton	Yellow Silk Cotton
+yohimbine	Yohimbine
+zafirlukast	Zafirlukast
+zaleplon	Zaleplon
+zaltoprofen	Zaltoprofen
+zanamivir	Zanamivir
+zeaxanthin	Zeaxanthin
+zidovudine	Zidovudine
+zinc	Zinc
+zinc bisglycinate	Zinc Bisglycinate
+zinc carnosine	Zinc Carnosine
+zinc gluconate	Zinc Gluconate
+zinc orotate	Zinc Orotate
+zinc oxide	Zinc Oxide
+zinc pyrithione	Zinc Pyrithione
+zinc sulfate	Zinc Sulfate
+zinc sulphate	Zinc Sulfate
+zingiber	Zingiber
+ziprasidone	Ziprasidone
+zoledronic acid	Zoledronic Acid
+zolmitriptan	Zolmitriptan
+zolpidem	Zolpidem
+zonisamide	Zonisamide
+zopiclone	Zopiclone
+zotepine	Zotepine
+zuclopenthixol	Zuclopenthixol

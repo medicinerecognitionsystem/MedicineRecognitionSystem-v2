@@ -1,0 +1,8 @@
+# Only for the comparison in benchmark/: v1's engine, in an environment of its own.
+#   python -m venv .venv-easyocr
+#   .venv-easyocr/Scripts/pip install -r requirements-easyocr.txt
+# Python 3.10 to 3.13.
+--extra-index-url https://download.pytorch.org/whl/cpu
+easyocr==1.7.2
+torch==2.8.0+cpu
+torchvision==0.23.0+cpu

@@ -1,0 +1,77 @@
+acebutolol
+atazanavir
+atovaquone
+bedaquiline
+benztropine
+brompheniramine
+carbinoxamine
+carprofen
+chlorothiazide
+chlorpropamide
+chlorthalidone
+cortisone
+desipramine
+dihydroergotamine
+droperidol
+eprosartan
+ergocalciferol
+fenoprofen
+flecainide
+fluocinonide
+flucloxacillin
+fluphenazine
+glyburide
+guanfacine
+hydrocodone
+hydromorphone
+idoxuridine
+isoproterenol
+levothyroxine
+liothyronine
+methadone
+methazolamide
+methenamine
+methyltestosterone
+metoprolol
+metoclopramide
+nabumetone
+nadolol
+naratriptan
+nicardipine
+nirmatrelvir
+norethindrone
+orphenadrine
+oseltamivir
+oxacillin
+oxycodone
+paromomycin
+perindopril
+phenelzine
+phentermine
+phentolamine
+pindolol
+prednisone
+procainamide
+procaine
+quinidine
+raltegravir
+reserpine
+rifapentine
+rilpivirine
+scopolamine
+sulfadoxine
+tenofovir
+tirzepatide
+tolbutamide
+trandolapril
+triazolam
+triclabendazole
+zanamivir
+oral rehydration salts
+carbonyl iron
+vitamin a
+vitamin c
+vitamin d
+vitamin e
+vitamin k
+vitamin b1

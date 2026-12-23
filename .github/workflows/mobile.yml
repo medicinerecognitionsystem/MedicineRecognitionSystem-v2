@@ -1,0 +1,43 @@
+name: Mobile
+
+on:
+  push:
+    paths: ["swetsandhya/**", ".github/workflows/mobile.yml"]
+  pull_request:
+    paths: ["swetsandhya/**", ".github/workflows/mobile.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  android:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    defaults:
+      run:
+        working-directory: swetsandhya/android
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: "17"
+          cache: gradle
+      - run: sh ./gradlew testDebugUnitTest lintDebug assembleDebug
+
+  # The iOS app can only be compiled on a Mac.
+  ios:
+    runs-on: macos-15
+    timeout-minutes: 30
+    defaults:
+      run:
+        working-directory: swetsandhya/ios
+    steps:
+      - uses: actions/checkout@v7
+      - run: >
+          xcodebuild test
+          -project SwetSandhya.xcodeproj
+          -scheme SwetSandhya
+          -destination 'platform=iOS Simulator,name=iPhone 16'
+          CODE_SIGNING_ALLOWED=NO

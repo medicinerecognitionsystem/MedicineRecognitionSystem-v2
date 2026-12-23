@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 56 56" width="56" height="56">
+  <!-- A medicine bottle under a magnifying glass. -->
+  <clipPath id="clear-of-glass"><path d="M0,0H56V56H0Z M49.5,35a13.5,13.5 0,1 0,-27,0a13.5,13.5 0,1 0,27,0Z"/></clipPath>
+  <g clip-path="url(#clear-of-glass)">
+    <path fill="#F26A0F" d="M13,6H33a3,3 0,0 1,3,3V13a3,3 0,0 1,-3,3H13a3,3 0,0 1,-3,-3V9a3,3 0,0 1,3,-3Z"/>
+    <path fill="#FFC59B" d="M12,20H34a5,5 0,0 1,5,5V45a5,5 0,0 1,-5,5H12a5,5 0,0 1,-5,-5V25a5,5 0,0 1,5,-5Z"/>
+  </g>
+  <path fill="none" stroke="#F26A0F" stroke-width="5" d="M44,35a8,8 0,1 1,-16,0a8,8 0,1 1,16,0Z"/>
+  <path stroke="#F26A0F" stroke-width="5.5" stroke-linecap="round" d="M42.5,41.5L49,48"/>
+</svg>

@@ -1,0 +1,49 @@
+# Python
+.help/
+__pycache__
+*.pyc
+
+# Environments
+.env
+.venv
+.venv-easyocr/
+env/
+venv/
+ENV/
+env.bak/
+venv.bak/
+
+# Files from develeopment
+MRS/cache/
+MRS/media/
+MRS/temp/
+
+logs/application.log
+dataset/drug-ndc.json
+# Compiled Levenshtein kernel (built by setup.bat / setup.sh / app startup)
+src/clevenshtein/liblevenshtein-*
+src/clevenshtein/build/
+*.so
+*.dll
+*.dylib
+*.obj
+*.exp
+*.lib
+*.pdb
+
+# Test and tooling caches
+.pytest_cache/
+.coverage
+htmlcov/
+
+# The medicine database is created by models.database.init_db() and filled as
+# medicines are looked up. The name list is shipped: nothing matches without it.
+MRS/database/*
+!MRS/database/ndc_generic-names.txt
+!MRS/database/ingredients.txt
+!MRS/database/ingredients_extra.txt
+!MRS/database/brands_nepal.csv
+
+# Downloaded by tools/fetch_dataset.py and tools/build_vocabulary.py
+dataset/photos/
+dataset/sources/
