@@ -18,15 +18,20 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.displayCutout
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.safeDrawingPadding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.systemBars
+import androidx.compose.foundation.layout.union
+import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.SnackbarDuration
 import androidx.compose.material3.SnackbarHost
@@ -77,6 +82,7 @@ import kotlinx.coroutines.withContext
 import np.edu.mrs.swetsandhya.R
 import np.edu.mrs.swetsandhya.data.Photo
 import np.edu.mrs.swetsandhya.data.QuickReader
+import np.edu.mrs.swetsandhya.data.ServerAddress
 import np.edu.mrs.swetsandhya.data.spokenSentences
 
 private sealed interface CameraStatus {
@@ -94,6 +100,7 @@ fun ScannerScreen() {
     val context = LocalContext.current
     val viewModel = viewModel {
         ScannerViewModel(
+            server = ServerAddress(context.applicationContext),
             quickRead = QuickReader(context.applicationContext)::read,
             flawOf = Photo::flaw,
         )
@@ -108,6 +115,7 @@ fun ScannerScreen() {
     var status by remember { mutableStateOf<CameraStatus>(CameraStatus.Starting) }
     var hasPermission by remember { mutableStateOf(context.hasCameraPermission()) }
     var hasAsked by rememberSaveable { mutableStateOf(false) }
+    var isAddressOpen by rememberSaveable { mutableStateOf(false) }
 
     val permissionRequest = rememberLauncherForActivityResult(RequestPermission()) { granted ->
         hasPermission = granted
@@ -191,11 +199,30 @@ fun ScannerScreen() {
     val problem = (status as? CameraStatus.Unavailable)?.problem
     val photo by rememberPreview(done?.photo ?: unresolved?.photo ?: quick?.photo)
 
-    Column(
-        modifier = Modifier.fillMaxSize().background(Dusk).safeDrawingPadding(),
-        verticalArrangement = Arrangement.spacedBy(16.dp),
-    ) {
-        Wordmark(Modifier.padding(start = 20.dp, top = 12.dp))
+    if (isAddressOpen) {
+        ServerSheet(
+            typed = viewModel.typedAddress,
+            onSave = viewModel::saveAddress,
+            onClose = { isAddressOpen = false },
+        )
+    }
+
+    // Not the keyboard, which only the address sheet has to make room for.
+    val screenInsets = WindowInsets.systemBars.union(WindowInsets.displayCutout)
+    Column(Modifier.fillMaxSize().background(Dusk).windowInsetsPadding(screenInsets)) {
+        Row(
+            Modifier.fillMaxWidth().padding(start = 20.dp, top = 2.dp, end = 8.dp),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            Wordmark(Modifier.weight(1f))
+            IconButton(onClick = { isAddressOpen = true }, Modifier.size(48.dp)) {
+                Icon(
+                    painterResource(R.drawable.ic_menu),
+                    contentDescription = "Update address",
+                    tint = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
+            }
+        }
 
         // Edge to edge with square corners, like the system camera.
         val backdrop =
@@ -204,6 +231,7 @@ fun ScannerScreen() {
             Modifier
                 .weight(1f)
                 .fillMaxWidth()
+                .padding(top = 6.dp, bottom = 16.dp)
                 .onSizeChanged { previewSize = it.toSize() }
                 .clipToBounds()
                 .background(backdrop),

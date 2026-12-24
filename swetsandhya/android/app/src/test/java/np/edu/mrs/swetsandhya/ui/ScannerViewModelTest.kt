@@ -13,6 +13,7 @@ import kotlinx.coroutines.test.advanceUntilIdle
 import kotlinx.coroutines.test.resetMain
 import kotlinx.coroutines.test.runTest
 import kotlinx.coroutines.test.setMain
+import np.edu.mrs.swetsandhya.data.FakePreferences
 import np.edu.mrs.swetsandhya.data.ImageFormat
 import np.edu.mrs.swetsandhya.data.Medicine
 import np.edu.mrs.swetsandhya.data.Photo
@@ -20,9 +21,12 @@ import np.edu.mrs.swetsandhya.data.PhotoFlaw
 import np.edu.mrs.swetsandhya.data.QuickText
 import np.edu.mrs.swetsandhya.data.ScanException
 import np.edu.mrs.swetsandhya.data.ScanResult
+import np.edu.mrs.swetsandhya.data.ServerAddress
 import org.junit.After
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
 import org.junit.Assert.assertSame
+import org.junit.Assert.assertTrue
 import org.junit.Before
 import org.junit.Test
 
@@ -32,20 +36,23 @@ class ScannerViewModelTest {
     private val jpeg = byteArrayOf(0xFF.toByte(), 0xD8.toByte(), 0xFF.toByte())
     private val result = ScanResult(listOf(Medicine("Ibuprofen", "Pain", "Ulcers")))
 
+    private val server = ServerAddress(FakePreferences(), "http://built.in:8000")
+
     @Before
     fun setMain() = Dispatchers.setMain(dispatcher)
 
     @After
     fun resetMain() = Dispatchers.resetMain()
 
-    private fun viewModel(identify: (Photo) -> ScanResult) = ScannerViewModel(identify, io = dispatcher)
+    private fun viewModel(identify: (Photo) -> ScanResult) =
+        ScannerViewModel(server, { identify }, io = dispatcher)
 
     /** Every state shown during one scan in which the phone reads [quick]. */
     private fun TestScope.states(
         quick: () -> QuickText,
         identify: (Photo) -> ScanResult,
     ): Pair<List<ScanState>, ScannerViewModel> {
-        val viewModel = ScannerViewModel(identify, { quick() }, io = dispatcher)
+        val viewModel = ScannerViewModel(server, { identify }, quickRead = { quick() }, io = dispatcher)
         val seen = mutableListOf<ScanState>()
         backgroundScope.launch(UnconfinedTestDispatcher(testScheduler)) {
             viewModel.state.toList(seen)
@@ -94,7 +101,10 @@ class ScannerViewModelTest {
     fun `a flawed photo is held back, and sent only when asked`() = runTest(dispatcher) {
         val sent = mutableListOf<ByteArray>()
         val viewModel = ScannerViewModel(
-            { sent += it.bytes; result }, flawOf = { PhotoFlaw.BLURRY }, io = dispatcher,
+            server,
+            { { sent += it.bytes; result } },
+            flawOf = { PhotoFlaw.BLURRY },
+            io = dispatcher,
         )
 
         viewModel.scan(closeUp = { part }) { jpeg }
@@ -113,7 +123,10 @@ class ScannerViewModelTest {
     private fun TestScope.sent(hasText: (Photo) -> Boolean): Pair<List<Photo>, ScannerViewModel> {
         val sent = mutableListOf<Photo>()
         val viewModel = ScannerViewModel(
-            { sent += it; result }, { QuickText(emptyList(), hasText(it)) }, io = dispatcher,
+            server,
+            { { sent += it; result } },
+            quickRead = { QuickText(emptyList(), hasText(it)) },
+            io = dispatcher,
         )
         viewModel.scan(closeUp = { part }) { jpeg }
         advanceUntilIdle()
@@ -263,5 +276,72 @@ class ScannerViewModelTest {
         advanceUntilIdle()
         assertEquals("Couldn't take the photo", viewModel.messages.first().text)
         assertEquals(ScanState.Idle, viewModel.state.value)
+    }
+
+    @Test
+    fun `a new address is used from the next scan`() = runTest(dispatcher) {
+        val used = mutableListOf<String>()
+        val viewModel = ScannerViewModel(
+            server,
+            { url -> { used += url; result } },
+            isReachable = { true },
+            io = dispatcher,
+        )
+
+        viewModel.scan { jpeg }
+        advanceUntilIdle()
+        viewModel.scanAgain()
+        assertTrue(viewModel.saveAddress("192.168.1.5"))
+        viewModel.scan { jpeg }
+        advanceUntilIdle()
+
+        assertEquals(listOf("http://built.in:8000", "http://192.168.1.5:8000"), used)
+    }
+
+    @Test
+    fun `a running scan keeps the old address for both uploads`() = runTest(dispatcher) {
+        val used = mutableListOf<String>()
+        lateinit var viewModel: ScannerViewModel
+        viewModel = ScannerViewModel(
+            server,
+            { url ->
+                {
+                    used += url
+                    if (it === part) {
+                        viewModel.saveAddress("192.168.1.5")
+                        throw ScanException("Nothing", foundNothing = true)
+                    }
+                    result
+                }
+            },
+            isReachable = { true },
+            io = dispatcher,
+        )
+
+        viewModel.scan(closeUp = { part }) { jpeg }
+        advanceUntilIdle()
+
+        assertEquals(List(2) { "http://built.in:8000" }, used)
+    }
+
+    @Test
+    fun `a saved address is checked, and a bad one is not`() = runTest(dispatcher) {
+        val checked = mutableListOf<String>()
+        val viewModel = ScannerViewModel(
+            server, isReachable = { checked += it; checked.size == 1 }, io = dispatcher,
+        )
+
+        assertFalse(viewModel.saveAddress("laptop"))
+        assertTrue(viewModel.saveAddress("192.168.1.5"))
+        advanceUntilIdle()
+        assertEquals("Connected to the server", viewModel.messages.first().text)
+
+        assertTrue(viewModel.saveAddress(""))
+        advanceUntilIdle()
+        assertEquals(
+            "Can't reach the server. Check the address and Wi-Fi",
+            viewModel.messages.first().text,
+        )
+        assertEquals(listOf("http://192.168.1.5:8000", "http://built.in:8000"), checked)
     }
 }

@@ -44,6 +44,10 @@ cd android
 
 Set `JAVA_HOME` to a JDK 17 (Gradle 8.14 does not run on 25), and `ANDROID_HOME` to the SDK.
 
+A phone can also be pointed at your computer without rebuilding: tap the menu button (three lines) and
+type the computer's IP address. Both must be on the same Wi-Fi, and the backend must accept
+other devices. `python main.py` does; with `uvicorn main:app`, add `--host 0.0.0.0`.
+
 Debug builds allow plain HTTP. **Release builds do not**, so give them an HTTPS
 address with `-PmrsBaseUrl`.
 
@@ -104,6 +108,16 @@ on the rest, because the rest may be another medicine.
 WebP, up to 10 MB) and converted to JPEG otherwise. iPhones shoot HEIC, which the
 backend refuses. The uploaded file name is made from the photo's contents,
 because the backend rejects a file whose extension and contents disagree.
+
+**The server's address can be changed in the app.** The menu button (three lines) opens a
+sheet from the bottom with one box. An empty box means the address built into the app, and
+the port is 8000 unless one is typed, as in `192.168.1.5:8001`. The address is remembered,
+and saving it says at once whether the server answers. Only the Android app has
+this so far.
+
+**The button right of the shutter is the light.** It is hidden if the camera has no flash,
+as in the Android emulator's usual room scene; start the emulator with
+`-camera-back emulated` to see it.
 
 **The response is three parallel fields**, not a list of objects:
 
@@ -170,4 +184,5 @@ modal bottom sheet. iOS uses SF Pro with rounded headings that follow Dynamic
 Type, SF Symbols, and a system sheet with detents.
 
 Keep the two apps in step. A change to a message, a state or a layout rule in
-one belongs in the other.
+one belongs in the other. The one difference on purpose is the address sheet, which only
+Android has so far.

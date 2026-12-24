@@ -20,13 +20,13 @@ import kotlinx.coroutines.flow.receiveAsFlow
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import kotlinx.coroutines.withTimeoutOrNull
-import np.edu.mrs.swetsandhya.BuildConfig
 import np.edu.mrs.swetsandhya.data.MedicineApi
 import np.edu.mrs.swetsandhya.data.Photo
 import np.edu.mrs.swetsandhya.data.PhotoFlaw
 import np.edu.mrs.swetsandhya.data.QuickText
 import np.edu.mrs.swetsandhya.data.ScanException
 import np.edu.mrs.swetsandhya.data.ScanResult
+import np.edu.mrs.swetsandhya.data.ServerAddress
 import np.edu.mrs.swetsandhya.data.quickReadNote
 
 /** How long the upload waits for the phone to say whether there is any text. */
@@ -71,7 +71,10 @@ sealed interface ScanState {
  * to whatever the camera was already showing.
  */
 class ScannerViewModel(
-    private val identify: (Photo) -> ScanResult = MedicineApi(BuildConfig.MRS_BASE_URL)::identify,
+    private val server: ServerAddress,
+    /** The scan at a base URL. */
+    private val identifyAt: (String) -> (Photo) -> ScanResult = { MedicineApi(it)::identify },
+    private val isReachable: (String) -> Boolean = { MedicineApi(it).isReachable() },
     private val quickRead: (Photo) -> QuickText = { QuickText(emptyList()) },
     private val flawOf: (Photo) -> PhotoFlaw? = { null },
     private val io: CoroutineDispatcher = Dispatchers.IO,
@@ -82,6 +85,28 @@ class ScannerViewModel(
 
     private val _messages = Channel<Message>(Channel.BUFFERED)
     val messages = _messages.receiveAsFlow()
+
+    val typedAddress: String get() = server.typed
+
+    private var check: Job? = null
+
+    /** Uses [text] from the next scan on, and checks it. False if it is not an address. */
+    fun saveAddress(text: String): Boolean {
+        if (!server.save(text)) return false
+        val baseUrl = server.baseUrl
+        check?.cancel()
+        check = viewModelScope.launch {
+            val isReached = withContext(io) { isReachable(baseUrl) }
+            say(
+                if (isReached) {
+                    "Connected to the server"
+                } else {
+                    "Can't reach the server. Check the address and Wi-Fi"
+                },
+            )
+        }
+        return true
+    }
 
     /**
      * Scans the bytes [read] provides. If [closeUp] gives a part of the photo,
@@ -157,6 +182,8 @@ class ScannerViewModel(
         if (_state.value is ScanState.Scanning) return
         _state.value = ScanState.Scanning()
         heldBack = null
+        // Both uploads of a scan go to the same address.
+        val identify = identifyAt(server.baseUrl)
 
         job = viewModelScope.launch {
             var quick: Job? = null
@@ -178,9 +205,9 @@ class ScannerViewModel(
                     part = null
                 }
                 sent = part ?: photo
-                val done = part?.let { identifyCloseUp(it) } ?: run {
+                val done = part?.let { identifyCloseUp(it, identify) } ?: run {
                     sent = photo
-                    identified(photo)
+                    identified(photo, identify)
                 }
                 done.copy(note = quickReadNote(scanning.quickNames, done.result))
             } catch (error: ScanException) {
@@ -237,12 +264,15 @@ class ScannerViewModel(
         _state.value = scanning.copy(quickNames = read.names, photo = photo)
     }
 
-    private suspend fun identified(photo: Photo) =
+    private suspend fun identified(photo: Photo, identify: (Photo) -> ScanResult) =
         ScanState.Done(withContext(io) { identify(photo) }, photo)
 
     /** Null if no medicine is found. Other failures would hit the whole photo too. */
-    private suspend fun identifyCloseUp(part: Photo): ScanState.Done? = try {
-        identified(part)
+    private suspend fun identifyCloseUp(
+        part: Photo,
+        identify: (Photo) -> ScanResult,
+    ): ScanState.Done? = try {
+        identified(part, identify)
     } catch (error: ScanException) {
         if (!error.foundNothing) throw error
         _state.value = scanning.copy(isTakingLonger = true)

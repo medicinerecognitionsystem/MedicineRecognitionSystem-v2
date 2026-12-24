@@ -49,6 +49,23 @@ class MedicineApi(
         }
     }
 
+    /** Whether anything answers at the address. Blocking, like [identify]. */
+    fun isReachable(): Boolean = try {
+        val connection = URL("$baseUrl/").openConnection() as HttpURLConnection
+        connection.connectTimeout = 4_000
+        connection.readTimeout = 8_000
+        // A redirect is an answer too.
+        connection.instanceFollowRedirects = false
+        try {
+            // -1 if the answer is not HTTP.
+            connection.responseCode > 0
+        } finally {
+            connection.disconnect()
+        }
+    } catch (_: IOException) {
+        false
+    }
+
     private class Response(val status: Int, val body: String)
 
     private fun send(connection: HttpURLConnection, photo: Photo): Response {
