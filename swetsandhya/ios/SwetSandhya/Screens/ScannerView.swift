@@ -16,6 +16,8 @@ struct ScannerView: View {
     /// Started once the crop screen is gone, so the result sheet can open.
     @State private var chosen: (photo: PickedPhoto, part: CGRect)?
     @State private var previewSize = CGSize.zero
+    /// The photo of the running scan, small enough to show.
+    @State private var still: PickedPhoto?
 
     private var isBusy: Bool { scanner.state == .scanning }
 
@@ -34,7 +36,72 @@ struct ScannerView: View {
         return nil
     }
 
+    /// Stands in for the camera from the photo until the live picture is back.
+    private var frozen: UIImage? {
+        still?.photo == scanner.taken ? still?.image : nil
+    }
+
+    /// The camera makes way during a scan, once the photo is on screen.
+    private var isCameraPaused: Bool { isBusy && frozen != nil }
+
+    /// When all are true, the live picture can take the photo's place.
+    private struct Comeback: Equatable {
+        let isCameraOn: Bool
+        let isScanOver: Bool
+        let hasPhoto: Bool
+
+        var isDue: Bool { isCameraOn && isScanOver && hasPhoto }
+    }
+
+    private var comeback: Comeback {
+        Comeback(
+            isCameraOn: camera.isRunning,
+            isScanOver: !isBusy,
+            hasPhoto: scanner.taken != nil
+        )
+    }
+
+    /// The screen with the photo in the camera's place during a scan.
+    private var screenThatScans: some View {
+        screen
+            .task(id: scanner.taken) {
+                guard let photo = scanner.taken else {
+                    still = nil
+                    return
+                }
+                let image = await Task.detached { photo.preview() }.value
+                if !Task.isCancelled { still = image.map { PickedPhoto(photo: photo, image: $0) } }
+            }
+            .onChange(of: isCameraPaused) { _, isPaused in camera.pause(isPaused) }
+            .task(id: comeback) {
+                guard comeback.isDue else { return }
+                await camera.waitForPicture()
+                if !Task.isCancelled { scanner.forgetTaken() }
+            }
+    }
+
     var body: some View {
+        screenThatScans
+            .onChange(of: scenePhase, initial: true) { _, phase in
+                switch phase {
+                case .active: Task { await camera.start() }
+                case .background:
+                    camera.stop()
+                    speaker.stop()
+                default: break
+                }
+            }
+            .onChange(of: result) { _, new in
+                if let new { speaker.speak(new.spokenSentences) } else { speaker.stop() }
+            }
+            .sensoryFeedback(.success, trigger: result) { _, new in new != nil }
+            .sensoryFeedback(.error, trigger: scanner.message) { _, new in new != nil && !isBusy }
+            // The white is the identity.
+            .preferredColorScheme(.light)
+    }
+
+    /// The camera and its controls, and what opens over them.
+    private var screen: some View {
         VStack(spacing: 16) {
             Wordmark()
                 .frame(maxWidth: .infinity, alignment: .leading)
@@ -75,22 +142,6 @@ struct ScannerView: View {
                 onCancel: { cropping = nil }
             )
         }
-        .onChange(of: scenePhase, initial: true) { _, phase in
-            switch phase {
-            case .active: Task { await camera.start() }
-            case .background:
-                camera.stop()
-                speaker.stop()
-            default: break
-            }
-        }
-        .onChange(of: result) { _, new in
-            if let new { speaker.speak(new.spokenSentences) } else { speaker.stop() }
-        }
-        .sensoryFeedback(.success, trigger: result) { _, new in new != nil }
-        .sensoryFeedback(.error, trigger: scanner.message) { _, new in new != nil && !isBusy }
-        // The white is the identity.
-        .preferredColorScheme(.light)
     }
 
     /// The quick read while the server works, then its answer.
@@ -116,8 +167,17 @@ struct ScannerView: View {
         if let problem {
             noCamera(problem)
         } else {
-            CameraPreview(session: camera.session)
+            CameraPreview(camera: camera)
                 .background(.black)
+                // Filled and centred like the live picture, so that it seems to stand still.
+                .overlay {
+                    if let frozen {
+                        Image(uiImage: frozen)
+                            .resizable()
+                            .scaledToFill()
+                            .accessibilityHidden(true)
+                    }
+                }
                 .overlay { ViewfinderFrame(isBusy: isBusy) }
                 .background {
                     GeometryReader { proxy in
@@ -155,12 +215,8 @@ struct ScannerView: View {
         }
         // Converting a large HEIC takes long enough to stall the screen.
         let picked = await Task.detached { () -> PickedPhoto? in
-            guard let photo = Photo(data: data),
-                  let image = UIImage(data: photo.data) else { return nil }
-            let longest = max(image.size.width, image.size.height, 1)
-            let scale = min(1, 1600 / longest)
-            let size = CGSize(width: image.size.width * scale, height: image.size.height * scale)
-            return PickedPhoto(photo: photo, image: image.preparingThumbnail(of: size) ?? image)
+            guard let photo = Photo(data: data), let image = photo.preview() else { return nil }
+            return PickedPhoto(photo: photo, image: image)
         }.value
         if let picked { cropping = picked } else { scanner.message = "Couldn't open that photo" }
     }

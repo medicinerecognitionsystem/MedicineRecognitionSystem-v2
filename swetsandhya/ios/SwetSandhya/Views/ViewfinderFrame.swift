@@ -10,7 +10,7 @@ struct ViewfinderFrame: View {
 
     /// The framing window, centred in a preview of `size`. Wider than tall,
     /// because generic names are long single words across a box face.
-    static func window(in size: CGSize, inset: CGFloat = 24) -> CGRect {
+    nonisolated static func window(in size: CGSize, inset: CGFloat = 24) -> CGRect {
         let aspectRatio: CGFloat = 1.45
         let maxHeightFraction: CGFloat = 0.6
         let width = min(size.width - inset * 2, size.height * maxHeightFraction * aspectRatio)
@@ -26,7 +26,7 @@ struct ViewfinderFrame: View {
     /// The part of an upright `photo` that was inside the brackets of a
     /// `preview`, plus a margin so that text touching them is not cut. The
     /// preview shows the centre of the photo, scaled to fill.
-    static func crop(of photo: CGSize, preview: CGSize) -> CGRect? {
+    nonisolated static func crop(of photo: CGSize, preview: CGSize) -> CGRect? {
         guard photo.width > 0, photo.height > 0,
               preview.width > 0, preview.height > 0 else { return nil }
         let margin: CGFloat = 0.08
@@ -42,16 +42,35 @@ struct ViewfinderFrame: View {
         )
     }
 
+    /// How far each corner moves inwards.
+    private static let breath: CGFloat = 12
+
+    // The movement uses only SwiftUI's own effects, which run off the main thread. A
+    // path that changes would be computed and drawn again by the app for every frame,
+    // while the phone needs its speed to read the photo.
     var body: some View {
-        let squeeze: CGFloat = isBreathingIn ? 12 : 0
-        ZStack {
-            Surround(squeeze: squeeze)
-                .fill(.black.opacity(0.4), style: FillStyle(eoFill: true))
-            Brackets(squeeze: squeeze)
-                .stroke(
-                    isBusy ? Palette.sun : .white,
-                    style: StrokeStyle(lineWidth: 4.5, lineCap: .round, lineJoin: .round)
-                )
+        GeometryReader { proxy in
+            let window = Self.window(in: proxy.size)
+            // It starts a little inside the brackets, which leaves them on the dimmed
+            // area, where white shows up even around a white box.
+            let hole = window.insetBy(dx: holeGap, dy: holeGap)
+            let breath = isBreathingIn ? Self.breath : 0
+            ZStack {
+                Surround(hole: hole)
+                    .fill(.black.opacity(0.4), style: FillStyle(eoFill: true))
+                    .scaleEffect(
+                        x: 1 - 2 * breath / max(hole.width, 100),
+                        y: 1 - 2 * breath / max(hole.height, 100)
+                    )
+                ForEach(Corner.allCases, id: \.self) { corner in
+                    Bracket(corner: corner, window: window)
+                        .stroke(
+                            isBusy ? Palette.sun : .white,
+                            style: StrokeStyle(lineWidth: 4.5, lineCap: .round, lineJoin: .round)
+                        )
+                        .offset(x: corner.inwards.dx * breath, y: corner.inwards.dy * breath)
+                }
+            }
         }
         .allowsHitTesting(false)
         .accessibilityHidden(true)
@@ -68,58 +87,55 @@ struct ViewfinderFrame: View {
 }
 
 private let cornerRadius: CGFloat = 24
+private let holeGap: CGFloat = 7
 
-/// Everything outside the window. It starts a little inside the brackets, which
-/// leaves them on the dimmed area, where white shows up even around a white box.
+/// Everything outside the hole.
 private struct Surround: Shape {
-    var squeeze: CGFloat
-
-    var animatableData: CGFloat {
-        get { squeeze }
-        set { squeeze = newValue }
-    }
+    let hole: CGRect
 
     func path(in rect: CGRect) -> Path {
-        let gap: CGFloat = 7
-        let window = ViewfinderFrame.window(in: rect.size)
-            .insetBy(dx: squeeze + gap, dy: squeeze + gap)
-        var path = Path(rect)
+        // Larger than the preview, which cuts it off, so that no edge shows when it shrinks.
+        var path = Path(rect.insetBy(dx: -rect.width / 4, dy: -rect.height / 4))
         path.addRoundedRect(
-            in: window,
-            cornerSize: CGSize(width: cornerRadius - gap, height: cornerRadius - gap)
+            in: hole,
+            cornerSize: CGSize(width: cornerRadius - holeGap, height: cornerRadius - holeGap)
         )
         return path
     }
 }
 
-private struct Brackets: Shape {
-    var squeeze: CGFloat
+private enum Corner: CaseIterable {
+    case topLeft, topRight, bottomLeft, bottomRight
 
-    var animatableData: CGFloat {
-        get { squeeze }
-        set { squeeze = newValue }
+    /// Towards the middle of the window.
+    var inwards: CGVector {
+        switch self {
+        case .topLeft: return CGVector(dx: 1, dy: 1)
+        case .topRight: return CGVector(dx: -1, dy: 1)
+        case .bottomLeft: return CGVector(dx: 1, dy: -1)
+        case .bottomRight: return CGVector(dx: -1, dy: -1)
+        }
     }
+}
+
+private struct Bracket: Shape {
+    let corner: Corner
+    let window: CGRect
 
     func path(in rect: CGRect) -> Path {
-        let window = ViewfinderFrame.window(in: rect.size).insetBy(dx: squeeze, dy: squeeze)
         let reach = cornerRadius + 18
-        let corners: [(CGFloat, CGFloat, CGFloat, CGFloat)] = [
-            (window.minX, window.minY, 1, 1),
-            (window.maxX, window.minY, -1, 1),
-            (window.minX, window.maxY, 1, -1),
-            (window.maxX, window.maxY, -1, -1),
-        ]
+        let (dx, dy) = (corner.inwards.dx, corner.inwards.dy)
+        let x = dx > 0 ? window.minX : window.maxX
+        let y = dy > 0 ? window.minY : window.maxY
 
         var path = Path()
-        for (x, y, dx, dy) in corners {
-            path.move(to: CGPoint(x: x, y: y + dy * reach))
-            path.addLine(to: CGPoint(x: x, y: y + dy * cornerRadius))
-            path.addQuadCurve(
-                to: CGPoint(x: x + dx * cornerRadius, y: y),
-                control: CGPoint(x: x, y: y)
-            )
-            path.addLine(to: CGPoint(x: x + dx * reach, y: y))
-        }
+        path.move(to: CGPoint(x: x, y: y + dy * reach))
+        path.addLine(to: CGPoint(x: x, y: y + dy * cornerRadius))
+        path.addQuadCurve(
+            to: CGPoint(x: x + dx * cornerRadius, y: y),
+            control: CGPoint(x: x, y: y)
+        )
+        path.addLine(to: CGPoint(x: x + dx * reach, y: y))
         return path
     }
 }

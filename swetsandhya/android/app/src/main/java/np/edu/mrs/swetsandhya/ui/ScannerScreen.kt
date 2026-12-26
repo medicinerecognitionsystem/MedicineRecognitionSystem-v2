@@ -55,6 +55,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
+import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
@@ -183,6 +184,25 @@ fun ScannerScreen() {
         onDispose { speaker.close() }
     }
 
+    // The camera makes way during a scan, once the photo is on screen.
+    val taken by viewModel.taken.collectAsStateWithLifecycle()
+    val frozen by rememberFrozen(taken)
+    val isScanning = scan is ScanState.Scanning
+    var previewView by remember { mutableStateOf<PreviewView?>(null) }
+    val stream = previewView?.previewStreamState?.observed()?.value
+    val isLive = stream == PreviewView.StreamState.STREAMING
+    LaunchedEffect(status, isScanning, frozen) {
+        if (status != CameraStatus.Ready) return@LaunchedEffect
+        if (!isScanning) {
+            camera.resume(lifecycleOwner)
+        } else if (frozen != null && taken != null) {
+            camera.pause()
+        }
+    }
+    LaunchedEffect(isLive, isScanning) {
+        if (isLive && !isScanning) viewModel.forgetTaken()
+    }
+
     val picked by viewModel.picked.collectAsStateWithLifecycle()
     picked?.let {
         CropScreen(
@@ -238,9 +258,24 @@ fun ScannerScreen() {
         ) {
             if (status == CameraStatus.Ready) {
                 AndroidView(
-                    factory = { PreviewView(it).apply { controller = camera.controller } },
-                    onRelease = { it.controller = null },
+                    factory = {
+                        PreviewView(it).apply { controller = camera.controller }.also { view -> previewView = view }
+                    },
+                    onRelease = {
+                        it.controller = null
+                        previewView = null
+                    },
                     modifier = Modifier.fillMaxSize(),
+                )
+            }
+            // Filled and centred like the live picture, so that it seems to stand still.
+            val still = frozen
+            if (still != null && problem == null) {
+                Image(
+                    bitmap = still,
+                    contentDescription = null,
+                    modifier = Modifier.fillMaxSize(),
+                    contentScale = ContentScale.Crop,
                 )
             }
             if (problem == null) {
@@ -342,8 +377,18 @@ private fun NoCamera(problem: CameraProblem, onOpenSettings: () -> Unit) {
 /** Decodes [photo] for display, off the main thread. */
 @Composable
 private fun rememberPreview(photo: Photo?) = produceState<ImageBitmap?>(null, photo) {
-    value = photo?.let { withContext(Dispatchers.Default) { it.preview()?.asImageBitmap() } }
+    value = photo?.decoded()
 }
+
+/** The same, but never the picture of an earlier photo. */
+@Composable
+private fun rememberFrozen(photo: Photo?) = produceState<ImageBitmap?>(null, photo) {
+    value = null
+    value = photo?.decoded()
+}
+
+private suspend fun Photo.decoded(): ImageBitmap? =
+    withContext(Dispatchers.Default) { preview()?.asImageBitmap() }
 
 private fun Context.openAppSettings() = startActivity(
     Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, "package:$packageName".toUri()),

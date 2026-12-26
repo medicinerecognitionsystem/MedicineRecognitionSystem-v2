@@ -137,7 +137,6 @@ function showMedicines(medicines) {
     fill("h2", medicine.name);
     const longest = Math.max(...medicine.name.split(/[\s-]+/).map((word) => word.length));
     card.querySelector("h2").style.setProperty("--longest", longest);
-    fill(".recognised", medicine.recognised);
     fillPoints(card.querySelector(".purpose .points"), medicine.purpose);
     card.querySelector(".purpose").hidden = !medicine.purpose;
     fill(".warning h3 span", medicine.warningTitle);

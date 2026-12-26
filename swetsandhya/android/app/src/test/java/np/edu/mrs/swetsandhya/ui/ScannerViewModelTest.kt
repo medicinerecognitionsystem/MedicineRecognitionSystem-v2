@@ -175,6 +175,24 @@ class ScannerViewModelTest {
     }
 
     @Test
+    fun `the photo of a scan stands in for the camera, and never in the next scan`() =
+        runTest(dispatcher) {
+            val viewModel = viewModel { result }
+            viewModel.scan(closeUp = { part }) { jpeg }
+            assertEquals(null, viewModel.taken.value)
+            advanceUntilIdle()
+            // All of it, not the part that was sent.
+            assertSame(jpeg, viewModel.taken.value?.bytes)
+
+            viewModel.scanAgain()
+            viewModel.scan { jpeg }
+            assertEquals(null, viewModel.taken.value)
+            advanceUntilIdle()
+            viewModel.forgetTaken()
+            assertEquals(null, viewModel.taken.value)
+        }
+
+    @Test
     fun `a second scan is ignored while one is running`() = runTest(dispatcher) {
         var uploads = 0
         val viewModel = viewModel { uploads++; result }

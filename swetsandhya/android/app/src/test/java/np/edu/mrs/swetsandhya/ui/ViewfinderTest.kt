@@ -64,4 +64,12 @@ class ViewfinderTest {
         assertEquals(2000f, crop.width, 0.1f)
         assertNull(viewfinderCrop(Size(2000f, 3000f), Size.Zero, inset = 24f))
     }
+
+    @Test
+    fun `the brackets breathe in and out again`() {
+        assertEquals(0f, breath(0), 0.001f)
+        assertEquals(1f, breath(800), 0.001f)
+        assertEquals(breath(300), breath(1_300), 0.001f)
+        assertEquals(0f, breath(1_600), 0.001f)
+    }
 }

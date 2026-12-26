@@ -20,7 +20,7 @@ characters is a 93% match.
 ## What v2 does
 
 1. **Sets the extra words aside.** Strength, dosage form and marks such as "IP" are
-   removed, and the strength is reported separately, as printed.
+   removed. The strength is not reported, because it was sometimes misread.
 2. **Compares ingredient names only**, about 1,900 of them in the international spelling, such as paracetamol.
    Spellings of one medicine (amoxycillin, amoxicillin) count as one.
 3. **Accepts 85% or more**, and names under six letters only when exact.

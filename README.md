@@ -29,9 +29,9 @@ The versions differ in more than the engine:
 | OCR | EasyOCR | EasyOCR | RapidOCR; EasyOCR can be chosen |
 | Names searched | US products | US products | Ingredients, international spelling |
 | Match threshold | 85% | 75% | 85%, and "could be X or Y" when two are close |
-| Shows confidence and strength | No | No | Yes |
-| openFDA unreachable | "No medicine found" | "No medicine found" | The medicine, and "Can't reach the label service" |
-| Phone apps | MedRec (Java) | SwetSandhya (Kotlin, Swift) | SwetSandhya (Kotlin, Swift) |
+| Says when a name was not read clearly | No | No | Yes, when read aloud |
+| openFDA unreachable | "No medicine found" | The medicine, and "No label details" | The medicine, and "Can't reach the label service" |
+| Phone apps | MedRec (Java) | MedRec (Java) | SwetSandhya (Kotlin, Swift) |
 
 ---
 
@@ -54,9 +54,10 @@ So: **always verify against the packaging before acting on anything this
 returns.** It is a reading aid, not a source of medical advice, and it is not a
 substitute for a pharmacist.
 
-The result shows how closely the printed name matched. That is not the chance of
-it being right: a clearly printed name still scores 100% if it is not the
-medicine in the packet.
+The strength is not shown, because it was sometimes misread. Read it from the
+packet. When the result is read aloud, it says if a name was not read clearly.
+Without that caution a name can still be wrong: a clearly printed name may not
+be the medicine in the packet.
 
 ---
 

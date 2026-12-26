@@ -24,7 +24,6 @@ test("the label's own headings move out of the text", () => {
       warningTitle: "Do not use",
       warning:
         "If you have ever had an allergic reaction to any other pain reliever/fever reducer right before or after heart surgery",
-      recognised: "",
       isUnclear: false,
       noDetails: "No label details",
     },
@@ -128,7 +127,7 @@ test("other purposes and warnings still read as English", () => {
   ]);
 });
 
-test("says how each medicine was recognised", () => {
+test("only a name below 100% is unclear, and no strength or match is passed on", () => {
   const [first, second] = medicinesIn({
     genericName: "Paracetamol, Caffeine",
     medicines: [
@@ -136,10 +135,12 @@ test("says how each medicine was recognised", () => {
       { strength: null, confidence: 100, matchedBy: "brand" },
     ],
   });
-  assert.equal(first.recognised, "500 mg · 91% match");
   assert.equal(first.isUnclear, true);
-  assert.equal(second.recognised, "From the brand name");
   assert.equal(second.isUnclear, false);
+  // An older server still sends a strength.
+  assert.deepEqual(Object.keys(first).sort(), [
+    "isUnclear", "name", "noDetails", "purpose", "warning", "warningTitle",
+  ]);
 });
 
 test("a name that was not read clearly is said to need checking", () => {

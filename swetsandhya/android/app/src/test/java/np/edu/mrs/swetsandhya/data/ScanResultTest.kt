@@ -105,20 +105,18 @@ class ScanResultTest {
     }
 
     @Test
-    fun `says how each medicine was recognised`() {
+    fun `reads how clear each name was and what became of its label`() {
         val (first, second) = parse(
             """{"genericName": "Paracetamol, Caffeine", "purpose": ["", ""],
                 "do_not_use": ["", ""], "medicines": [
-                {"strength": "500 mg", "confidence": 91, "matchedBy": "ingredient",
+                {"confidence": 91, "matchedBy": "ingredient",
                  "labelStatus": "unreachable"},
-                {"strength": null, "confidence": 100, "matchedBy": "brand",
+                {"confidence": 100, "matchedBy": "brand",
                  "labelStatus": "no_label"}]}""",
         )
 
-        assertEquals("500 mg · 91% match", first.recognised)
         assertTrue(first.isUnclear)
         assertEquals("Can't reach the label service. Try again later", first.noDetailsText)
-        assertEquals("From the brand name", second.recognised)
         assertFalse(second.isUnclear)
         assertEquals("No label details", second.noDetailsText)
     }

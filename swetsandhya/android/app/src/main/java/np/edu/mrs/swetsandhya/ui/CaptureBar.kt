@@ -1,6 +1,7 @@
 package np.edu.mrs.swetsandhya.ui
 
 import androidx.compose.animation.core.animateDpAsState
+import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -15,7 +16,6 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material3.Button
-import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.FilledTonalIconButton
 import androidx.compose.material3.FilledTonalIconToggleButton
 import androidx.compose.material3.Icon
@@ -28,12 +28,21 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.StrokeCap
+import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.semantics.ProgressBarRangeInfo
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.progressBarRangeInfo
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
+import kotlin.math.PI
+import kotlin.math.cos
 import np.edu.mrs.swetsandhya.R
 
 private val SideButton = 56.dp
@@ -116,16 +125,29 @@ private fun Shutter(onClick: () -> Unit, enabled: Boolean, isBusy: Boolean) {
         contentAlignment = Alignment.Center,
     ) {
         if (isBusy) {
-            CircularProgressIndicator(
-                modifier = Modifier.size(76.dp),
-                color = colors.secondary,
-                trackColor = colors.primaryContainer,
-                strokeWidth = 4.dp,
-            )
+            Spinner(colors.secondary, colors.primaryContainer, 4.dp, Modifier.size(76.dp))
         } else {
             Box(Modifier.size(84.dp).border(4.dp, colors.secondary, CircleShape))
         }
         Box(Modifier.size(core).background(colors.secondary, CircleShape))
+    }
+}
+
+private const val TURN_MILLIS = 1_600L
+private const val STRETCH_MILLIS = 2_400L
+
+/** An arc that turns while it grows and shrinks, like Material's own but drawn less often. */
+@Composable
+fun Spinner(color: Color, track: Color, width: Dp, modifier: Modifier) {
+    val clock = rememberScanClock(isRunning = true)
+    Canvas(modifier.semantics { progressBarRangeInfo = ProgressBarRangeInfo.Indeterminate }) {
+        val stroke = Stroke(width.toPx(), cap = StrokeCap.Round)
+        val inset = stroke.width / 2
+        val area = Size(size.width - stroke.width, size.height - stroke.width)
+        val turned = clock.value % TURN_MILLIS * 360f / TURN_MILLIS
+        val stretched = (1 - cos(clock.value % STRETCH_MILLIS * 2 * PI.toFloat() / STRETCH_MILLIS)) / 2
+        drawCircle(track, radius = area.width / 2, style = Stroke(stroke.width))
+        drawArc(color, turned - 90, 40 + 200 * stretched, false, Offset(inset, inset), area, style = stroke)
     }
 }
 

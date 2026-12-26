@@ -24,7 +24,7 @@ from functools import lru_cache
 from pathlib import Path
 from typing import Dict, Iterable, List, NamedTuple, Optional, Tuple
 
-from src.label_words import is_filler, normalised, strength_in, words_in
+from src.label_words import is_filler, normalised, words_in
 from src.Levenshtein import levenshtein_ratio
 
 logger = logging.getLogger("medicine_matcher.py")
@@ -86,7 +86,6 @@ class Match(NamedTuple):
     printed_as: str
     matched_by: str
     """``ingredient`` or ``brand``."""
-    strength: Optional[str]
 
 
 class Uncertain(NamedTuple):
@@ -146,10 +145,7 @@ class MedicineMatcher:
             for match in found:
                 known = matches.get(match.name)
                 if known is None or match.confidence > known.confidence:
-                    strength = match.strength or (known.strength if known else None)
-                    matches[match.name] = match._replace(strength=strength)
-                elif known.strength is None and match.strength:
-                    matches[match.name] = known._replace(strength=match.strength)
+                    matches[match.name] = match
             for item in unsure:
                 uncertain.setdefault(item.printed_as, item)
 
@@ -195,9 +191,7 @@ class MedicineMatcher:
                 break
             start += step
 
-        # A line with two medicines gives no way to tell whose strength it is.
-        strength = strength_in(line) if len({name for name, _, _ in names}) == 1 else None
-        return [Match(n, round(s, 1), p, "ingredient", strength) for n, s, p in names], unsure
+        return [Match(n, round(s, 1), p, "ingredient") for n, s, p in names], unsure
 
     def _scan(self, printed: str) -> Tuple[Tuple[str, float], ...]:
         """
@@ -263,10 +257,8 @@ class MedicineMatcher:
             words = [word for word in words_in(line) if not is_filler(word)]
             brand = " ".join(words)
             if brand in self.brands:
-                ingredients = self.brands[brand]
-                strength = strength_in(line) if len(ingredients) == 1 else None
                 return [
-                    Match(canonical(name), 100.0, normalised(line).strip(), "brand", strength)
-                    for name in ingredients
+                    Match(canonical(name), 100.0, normalised(line).strip(), "brand")
+                    for name in self.brands[brand]
                 ]
         return []

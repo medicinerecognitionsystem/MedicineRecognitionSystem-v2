@@ -9,7 +9,8 @@ const LEADING_DO_NOT_USE = /^\s*do not use\b[\s:]*/i;
 /**
  * One entry per medicine. The answer is three parallel fields: joined names and
  * two lists. A short, missing or wrongly-typed field leaves a blank section.
- * v2 adds "medicines", in the same order, with how each one was recognised.
+ * v2 adds "medicines", in the same order, with how clearly each name was read
+ * and what became of its label.
  */
 export function medicinesIn({ genericName, purpose, do_not_use: doNotUse, medicines } = {}) {
   const names = (typeof genericName === "string" ? genericName : "")
@@ -20,13 +21,13 @@ export function medicinesIn({ genericName, purpose, do_not_use: doNotUse, medici
   const warnings = strings(doNotUse);
   // Whichever field describes the most medicines, so nothing sent is lost.
   const count = Math.max(names.length, purposes.length, warnings.length);
-  const recognised = Array.isArray(medicines) ? medicines : [];
+  const readings = Array.isArray(medicines) ? medicines : [];
 
   return Array.from({ length: count }, (_, i) => ({
     name: names[i] ?? "",
     purpose: purposes[i] ?? "",
     warning: warnings[i] ?? "",
-    ...recognition(recognised[i]),
+    ...reading(readings[i]),
   }))
     .filter(({ name, purpose, warning }) => name || purpose || warning)
     .map(({ name, purpose, warning, ...found }) => {
@@ -44,14 +45,8 @@ export function medicinesIn({ genericName, purpose, do_not_use: doNotUse, medici
     });
 }
 
-function recognition({ strength, confidence, matchedBy, labelStatus } = {}) {
-  const match =
-    matchedBy === "brand"
-      ? "From the brand name"
-      : Number.isFinite(confidence) && `${confidence}% match`;
+function reading({ confidence, labelStatus } = {}) {
   return {
-    /** Such as "500 mg · 94% match". */
-    recognised: [strength, match].filter(Boolean).join(" · "),
     isUnclear: Number.isFinite(confidence) && confidence < 100,
     noDetails:
       labelStatus === "unreachable"
@@ -120,7 +115,7 @@ export function spokenSentences(medicines) {
   ];
 }
 
-/** Someone who cannot see the percentage should still hear that it is not 100. */
+/** Only the voice says this: the page shows no percentage. */
 function checkTheName(medicines) {
   const unclear = medicines.filter(({ isUnclear }) => isUnclear).map(({ name }) => name);
   if (!unclear.length) return [];

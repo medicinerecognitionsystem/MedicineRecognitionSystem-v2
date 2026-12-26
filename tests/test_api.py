@@ -50,7 +50,7 @@ class FakeImageProcessor:
 class FakeMatcher:
     def __init__(self, drugs, uncertain=()):
         self.reading = Reading(
-            [Match(name, 100.0, name, "ingredient", None) for name in drugs], list(uncertain)
+            [Match(name, 100.0, name, "ingredient") for name in drugs], list(uncertain)
         )
 
     def read(self, lines):
@@ -117,7 +117,6 @@ class TestUploadSuccess:
             "do_not_use": ["If allergic to nsaids"],
             "medicines": [{
                 "name": "Ibuprofen",
-                "strength": None,
                 "confidence": 100,
                 "matchedBy": "ingredient",
                 "printedAs": "ibuprofen",

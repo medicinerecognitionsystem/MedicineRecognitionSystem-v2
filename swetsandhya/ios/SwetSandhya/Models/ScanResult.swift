@@ -5,21 +5,12 @@ struct Medicine: Equatable {
     let genericName: String
     let purpose: String
     let warning: String
-    /// As printed, such as "500 mg". Blank when it was not read.
-    var strength = ""
     /// How closely the printed name matched, 0 to 100.
     var confidence: Int?
-    var isFromBrand = false
     /// The label details could not be fetched, which is not the same as none.
     var isLabelUnreachable = false
 
     var isUnclear: Bool { confidence.map { $0 < 100 } ?? false }
-
-    /// Such as "500 mg · 94% match".
-    var recognised: String {
-        let match = isFromBrand ? "From the brand name" : confidence.map { "\($0)% match" }
-        return [strength.isBlank ? nil : strength, match].compactMap { $0 }.joined(separator: " · ")
-    }
 
     var noDetailsText: String {
         isLabelUnreachable
@@ -62,7 +53,8 @@ struct Medicine: Equatable {
 /// }
 /// ```
 ///
-/// v2 adds `medicines`, in the same order, with how each one was recognised.
+/// v2 adds `medicines`, in the same order, with how clearly each name was
+/// read and what became of its label.
 ///
 /// `init(json:)` zips them into one `Medicine` each. A short, missing or
 /// wrongly-typed field gives blank text rather than an error: a card with an
@@ -81,7 +73,7 @@ struct ScanResult: Equatable {
             .filter { !$0.isEmpty }
         let purposes = Self.strings(json["purpose"])
         let warnings = Self.strings(json["do_not_use"])
-        let recognised = json["medicines"] as? [Any] ?? []
+        let readings = json["medicines"] as? [Any] ?? []
 
         // Trust whichever field describes the most medicines, so a name list
         // that failed to split still surfaces every purpose sent.
@@ -93,15 +85,13 @@ struct ScanResult: Equatable {
             let warning = index < warnings.count ? warnings[index] : ""
 
             if name.isEmpty && purpose.isEmpty && warning.isEmpty { return nil }
-            let found = index < recognised.count ? recognised[index] as? [String: Any] : nil
+            let reading = index < readings.count ? readings[index] as? [String: Any] : nil
             return Medicine(
                 genericName: name.isEmpty ? "Unnamed medicine" : name,
                 purpose: purpose,
                 warning: warning,
-                strength: found?["strength"] as? String ?? "",
-                confidence: found?["confidence"] as? Int,
-                isFromBrand: found?["matchedBy"] as? String == "brand",
-                isLabelUnreachable: found?["labelStatus"] as? String == "unreachable"
+                confidence: reading?["confidence"] as? Int,
+                isLabelUnreachable: reading?["labelStatus"] as? String == "unreachable"
             )
         }
     }

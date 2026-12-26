@@ -34,6 +34,16 @@ final class SpokenResultTests: XCTestCase {
 
     func testPointsOnLinesOfTheirOwnAreSpokenAsSentences() {
         XCTAssertEqual(
+            warning(
+                "Do not use if you are allergic to aspirin\nIf you have ever had an allergic "
+                    + "reaction\nRight before or after heart surgery"
+            ),
+            [
+                "However, do not use it if you are allergic to aspirin, or if you have ever had "
+                    + "an allergic reaction, or right before or after heart surgery."
+            ]
+        )
+        XCTAssertEqual(
             warning("X is contraindicated in patients with:\nAsthma\nGout.\nUlcers"),
             [
                 "However, the label has this warning.",

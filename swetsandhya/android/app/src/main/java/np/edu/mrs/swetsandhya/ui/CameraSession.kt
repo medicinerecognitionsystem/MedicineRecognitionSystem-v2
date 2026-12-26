@@ -5,6 +5,7 @@ import android.util.Size
 import androidx.camera.core.CameraSelector
 import androidx.camera.core.ImageCapture
 import androidx.camera.core.ImageCaptureException
+import androidx.camera.core.TorchState
 import androidx.camera.core.resolutionselector.ResolutionSelector
 import androidx.camera.core.resolutionselector.ResolutionStrategy
 import androidx.camera.view.CameraController
@@ -63,6 +64,25 @@ class CameraSession(private val context: Context) {
         throw error
     } catch (_: Exception) {
         CameraProblem.FAILED
+    }
+
+    private var isPaused = false
+    private var wasLightOn = false
+
+    /** Turns the camera and its light off. They cost much of the phone's speed. */
+    fun pause() {
+        if (isPaused) return
+        isPaused = true
+        wasLightOn = controller.torchState.value == TorchState.ON
+        controller.unbind()
+    }
+
+    /** The camera as it was before [pause], the light included. */
+    fun resume(owner: LifecycleOwner) {
+        if (!isPaused) return
+        isPaused = false
+        controller.bindToLifecycle(owner)
+        if (wasLightOn) controller.enableTorch(true)
     }
 
     /**

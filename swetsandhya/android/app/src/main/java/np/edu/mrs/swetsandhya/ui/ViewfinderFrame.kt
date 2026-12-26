@@ -2,11 +2,6 @@ package np.edu.mrs.swetsandhya.ui
 
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.core.FastOutSlowInEasing
-import androidx.compose.animation.core.RepeatMode
-import androidx.compose.animation.core.animateFloat
-import androidx.compose.animation.core.infiniteRepeatable
-import androidx.compose.animation.core.rememberInfiniteTransition
-import androidx.compose.animation.core.tween
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.material3.MaterialTheme
@@ -20,7 +15,7 @@ import androidx.compose.ui.geometry.RoundRect
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Path
-import androidx.compose.ui.graphics.PathOperation
+import androidx.compose.ui.graphics.PathFillType
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.unit.dp
@@ -71,6 +66,14 @@ fun viewfinderCrop(photo: Size, preview: Size, inset: Float): Rect? {
     )
 }
 
+private const val BREATH_MILLIS = 800
+
+/** In for 800 ms and out again: 0 to 1 and back. */
+internal fun breath(millis: Long): Float {
+    val part = millis % (2 * BREATH_MILLIS) / BREATH_MILLIS.toFloat()
+    return FastOutSlowInEasing.transform(if (part <= 1) part else 2 - part)
+}
+
 /**
  * Corner brackets that show where the name goes. Still while aiming, so nothing
  * competes with the label; while scanning they turn orange and breathe, which
@@ -82,35 +85,23 @@ fun ViewfinderFrame(isBusy: Boolean, modifier: Modifier = Modifier) {
         if (isBusy) MaterialTheme.colorScheme.secondary else Color.White,
         label = "bracket colour",
     )
-    val breath = if (isBusy) {
-        rememberInfiniteTransition(label = "scanning").animateFloat(
-            initialValue = 0f,
-            targetValue = 1f,
-            animationSpec = infiniteRepeatable(
-                tween(800, easing = FastOutSlowInEasing),
-                RepeatMode.Reverse,
-            ),
-            label = "breath",
-        ).value
-    } else {
-        0f
-    }
+    val clock = rememberScanClock(isBusy)
 
     Canvas(modifier.fillMaxSize()) {
-        val window = viewfinderWindow(size, VIEWFINDER_INSET.toPx()).deflate(12.dp.toPx() * breath)
+        val window = viewfinderWindow(size, VIEWFINDER_INSET.toPx())
+            .deflate(12.dp.toPx() * breath(clock.value))
         val radius = 24.dp.toPx()
         // Leaves the brackets on the dimmed area, where white shows up even
         // around a white box.
         val gap = 7.dp.toPx()
 
-        drawPath(
-            Path.combine(
-                PathOperation.Difference,
-                Path().apply { addRect(Rect(Offset.Zero, size)) },
-                Path().apply { addRoundRect(RoundRect(window.deflate(gap), CornerRadius(radius - gap))) },
-            ),
-            Color.Black.copy(alpha = 0.4f),
-        )
+        // Two shapes in one path, of which the inner one is left out.
+        val dimmed = Path().apply {
+            fillType = PathFillType.EvenOdd
+            addRect(Rect(Offset.Zero, size))
+            addRoundRect(RoundRect(window.deflate(gap), CornerRadius(radius - gap)))
+        }
+        drawPath(dimmed, Color.Black.copy(alpha = 0.4f))
 
         val leg = 18.dp.toPx()
         val brackets = Path()

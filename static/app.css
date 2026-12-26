@@ -348,10 +348,6 @@ h2 {
   --size: 1.75rem;
 }
 
-.recognised {
-  color: var(--ink-muted);
-}
-
 .speech,
 .secondary {
   display: flex;

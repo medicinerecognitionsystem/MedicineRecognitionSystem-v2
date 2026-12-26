@@ -64,8 +64,8 @@ struct ResultSheet: View {
     }
 }
 
-/// Names only. What a medicine is for, its warnings and its strength wait for
-/// the server, and so does the voice.
+/// Names only. What a medicine is for and its warnings wait for the server,
+/// and so does the voice.
 private struct QuickRead: View {
     let content: ResultSheet.Content
 
@@ -162,20 +162,13 @@ private struct MedicineDetails: View {
             HStack(spacing: 16) {
                 // The photo beside the name: is this the box in your hand?
                 if isFirst, let photo { Thumbnail(photo: photo) }
-                VStack(alignment: .leading, spacing: 2) {
-                    Text(medicine.genericName)
-                        .font(isFirst ? .medicineName : .screenTitle)
-                        // One line for one word, so it shrinks instead of breaking.
-                        .lineLimit(medicine.genericName.contains(" ") ? 3 : 1)
-                        .minimumScaleFactor(0.6)
-                        .accessibilityAddTraits(.isHeader)
-                    if !medicine.recognised.isEmpty {
-                        Text(medicine.recognised)
-                            .font(.subheadline)
-                            .foregroundStyle(Palette.inkMuted)
-                    }
-                }
-                .frame(maxWidth: .infinity, alignment: .leading)
+                Text(medicine.genericName)
+                    .font(isFirst ? .medicineName : .screenTitle)
+                    // One line for one word, so it shrinks instead of breaking.
+                    .lineLimit(medicine.genericName.contains(" ") ? 3 : 1)
+                    .minimumScaleFactor(0.6)
+                    .accessibilityAddTraits(.isHeader)
+                    .frame(maxWidth: .infinity, alignment: .leading)
                 // Its circle ends where the warning block ends.
                 if isFirst { speechButton() }
             }

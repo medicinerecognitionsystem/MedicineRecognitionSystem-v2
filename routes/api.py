@@ -56,7 +56,6 @@ def build_response(matches, lookups) -> dict:
         "medicines": [
             {
                 "name": match.name.title(),
-                "strength": match.strength,
                 "confidence": round(match.confidence),
                 "matchedBy": match.matched_by,
                 "printedAs": match.printed_as,

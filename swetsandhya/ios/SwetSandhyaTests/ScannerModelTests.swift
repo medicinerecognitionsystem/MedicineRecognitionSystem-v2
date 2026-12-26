@@ -147,6 +147,88 @@ final class ScannerModelTests: XCTestCase {
         XCTAssertEqual(model.state, .idle)
     }
 
+    // MARK: The camera makes way
+
+    /// Lets the model work until `isReady`, for two seconds at most.
+    private func wait(line: UInt = #line, until isReady: () -> Bool) async {
+        for _ in 0..<400 {
+            if isReady() { return }
+            try? await Task.sleep(for: .milliseconds(5))
+        }
+        XCTFail("It did not happen", line: line)
+    }
+
+    func testThePhotoOfAScanStandsInForTheCameraAndNeverInTheNextScan() async {
+        let expected = result
+        let part = Photo(data: Data([0xFF, 0xD8, 0xFF, 1]), format: .jpeg)
+        var during: [Data?] = []
+        var model: ScannerModel!
+        model = ScannerModel(identify: { _ in
+            during.append(model.taken?.data)
+            return expected
+        })
+
+        await model.scan({
+            XCTAssertNil(model.taken)
+            return self.jpeg
+        }, closeUp: { _ in part })
+        // All of it, not the part that was sent.
+        XCTAssertEqual(during, [jpeg])
+
+        // It stays until the camera is back, and never into the next scan.
+        model.scanAgain()
+        XCTAssertEqual(model.taken?.data, jpeg)
+        await model.scan {
+            XCTAssertNil(model.taken)
+            return self.jpeg
+        }
+        XCTAssertNotNil(model.taken)
+        model.forgetTaken()
+        XCTAssertNil(model.taken)
+    }
+
+    func testAStoppedScanDoesNotLeaveItsPhotoInTheNextOne() async {
+        let expected = result
+        let model = ScannerModel(identify: { _ in expected })
+        let (gate, opener) = AsyncStream<Void>.makeStream()
+        let stopped = Task {
+            await model.scan {
+                for await _ in gate {}
+                return self.jpeg
+            }
+        }
+        await wait { model.state == .scanning }
+        model.scanAgain()
+
+        // The next one is still waiting for its photo when the first one gets its own.
+        let next = Task {
+            await model.scan {
+                try await Task.sleep(for: .seconds(60))
+                return Data()
+            }
+        }
+        await wait { model.state == .scanning }
+        opener.finish()
+        await stopped.value
+        XCTAssertNil(model.taken)
+        XCTAssertEqual(model.state, .scanning)
+
+        next.cancel()
+        await next.value
+        XCTAssertEqual(model.state, .idle)
+    }
+
+    func testAPhotoHeldBackIsShownAgainWhenItIsSentAnyway() async throws {
+        let expected = result
+        let model = ScannerModel(identify: { _ in expected }, flaw: { _ in .dark })
+        await model.scan { self.jpeg }
+        let photo = try XCTUnwrap(model.taken)
+        model.forgetTaken()
+
+        await model.sendAnyway()
+        XCTAssertEqual(model.taken, photo)
+    }
+
     func testFailuresReturnToIdleWithAMessage() async {
         let model = ScannerModel(identify: { _ in throw ScanError(message: "No luck") })
 

@@ -5,7 +5,7 @@ ingredient list. The first class holds the mistakes v1 made.
 
 import pytest
 
-from src.label_words import strength_in, words_in
+from src.label_words import words_in
 from utils.helper.medicine_matcher import MedicineMatcher
 
 
@@ -19,10 +19,9 @@ def names(matcher, *lines):
 
 
 class TestWhatV1GotWrong:
-    def test_the_strength_is_the_one_on_the_packet(self, matcher):
+    def test_a_strength_is_never_part_of_the_name(self, matcher):
         """v1 answered "ibuprofen 200mg"."""
-        [match] = matcher.read(["ibuprofen 400mg"]).matches
-        assert (match.name, match.strength) == ("ibuprofen", "400 mg")
+        assert names(matcher, "ibuprofen 400mg") == ["ibuprofen"]
 
     @pytest.mark.parametrize(
         "line, expected",
@@ -76,17 +75,19 @@ class TestReadingLines:
         assert 85 <= match.confidence < 100
 
     def test_lost_spaces(self, matcher):
-        [match] = matcher.read(["ParacetamolTabletsIP500mg"]).matches
-        assert (match.name, match.strength) == ("paracetamol", "500 mg")
+        assert names(matcher, "ParacetamolTabletsIP500mg") == ["paracetamol"]
 
-    def test_two_medicines_on_a_line_have_no_strength(self, matcher):
-        reading = matcher.read(["Ibuprofen 400 mg and Paracetamol Tablets"])
-        assert [m.name for m in reading.matches] == ["ibuprofen", "paracetamol"]
-        assert [m.strength for m in reading.matches] == [None, None]
+    def test_two_medicines_on_a_line(self, matcher):
+        line = "Ibuprofen 400 mg and Paracetamol Tablets"
+        assert names(matcher, line) == ["ibuprofen", "paracetamol"]
 
-    def test_repeats_are_reported_once_and_keep_the_strength(self, matcher):
-        [match] = matcher.read(["Paracetamol", "Paracetamol 500 mg", "paracetamol"]).matches
-        assert match.strength == "500 mg"
+    def test_repeats_are_reported_once(self, matcher):
+        lines = ["Paracetamol", "Paracetamol 500 mg", "paracetamol"]
+        assert names(matcher, *lines) == ["paracetamol"]
+
+    def test_the_clearest_reading_of_a_name_is_kept(self, matcher):
+        [match] = matcher.read(["paracetamo1 500 mg", "Paracetamol"]).matches
+        assert match.confidence == 100
 
     def test_spellings_of_one_medicine_agree(self, matcher):
         assert names(matcher, "Amoxycillin", "Amoxicillin") == ["amoxicillin"]
@@ -138,13 +139,11 @@ class TestBrands:
 
 class TestLabelWords:
     @pytest.mark.parametrize(
-        "text, expected",
-        [("500mg", "500 mg"), ("0.5 mg", "0.5 mg"), ("12,5 mg", "12.5 mg"), ("1% w/w", "1%"),
-         ("125 mg/5 ml", "125 mg/5 ml"), ("250 µg", "250 mcg"), ("60 ml", None),
-         ("400 mg + 325 mg", None), ("10 tablets", None)],
+        "text",
+        ["500mg", "0.5 mg", "12,5 mg", "1%", "125 mg/5 ml", "250 µg", "60 ml", "400 mg + 325 mg"],
     )
-    def test_strength(self, text, expected):
-        assert strength_in(text) == expected
+    def test_strengths_are_set_aside(self, text):
+        assert words_in(f"Ibuprofen {text}") == ["ibuprofen"]
 
     def test_accents_and_trademarks_go(self):
         assert words_in("Paracétamol® 500 mg") == ["paracetamol"]

@@ -108,6 +108,16 @@ class ScannerViewModel(
         return true
     }
 
+    private val _taken = MutableStateFlow<Photo?>(null)
+
+    /** The photo of the running scan, to show instead of the camera, which is off meanwhile. */
+    val taken: StateFlow<Photo?> = _taken.asStateFlow()
+
+    /** For when the camera is back. Not during a scan. */
+    fun forgetTaken() {
+        _taken.value = null
+    }
+
     /**
      * Scans the bytes [read] provides. If [closeUp] gives a part of the photo,
      * that is sent first, and the whole photo only if no medicine is found in
@@ -181,6 +191,7 @@ class ScannerViewModel(
     ) {
         if (_state.value is ScanState.Scanning) return
         _state.value = ScanState.Scanning()
+        _taken.value = null
         heldBack = null
         // Both uploads of a scan go to the same address.
         val identify = identifyAt(server.baseUrl)
@@ -190,6 +201,7 @@ class ScannerViewModel(
             var sent: Photo? = null
             val end = try {
                 val photo = withContext(io) { Photo.from(read()) }
+                _taken.value = photo
                 var part = withContext(io) { closeUp(photo) }
                 val first = part ?: photo
                 val flaw = if (isChecked) withContext(io) { flawOf(first) } else null

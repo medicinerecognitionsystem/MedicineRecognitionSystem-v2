@@ -53,6 +53,8 @@ address with `-PmrsBaseUrl`.
 
 ### iOS
 
+**The iPhone app has never been compiled or run**, because there was no Mac.
+
 Open `ios/SwetSandhya.xcodeproj` and run. For a physical phone, choose your team
 under Signing & Capabilities, and change the `MRS_BASE_URL` build setting of the
 SwetSandhya target.
@@ -86,10 +88,21 @@ than 1.5 seconds, the photo is sent. Glare is not checked.
 
 **The phone reads the name first, the server confirms it.** While the photo is with the
 server, ML Kit (Android) or Apple's Vision (iOS) reads it on the phone. A name found that
-way is shown at once, marked "Not confirmed yet". What the medicine is for, its warnings,
-its strength and the voice all wait for the server. If the server reads another name, that
+way is shown at once, marked "Not confirmed yet". What the medicine is for, its warnings
+and the voice all wait for the server. If the server reads another name, that
 one replaces it and the sheet says "Corrected". If the server fails, the unconfirmed name
 is taken away again.
+
+Turning the camera off during a scan, with calmer movement on screen, made the Android app
+faster. On an OPPO A5 Pro, a budget phone, with saved photos and the server on a laptop over
+a USB cable, medians of 8 scans:
+
+| Seconds after the tap | Before | Now |
+|---|---:|---:|
+| Name read by the phone, "Not confirmed yet" | 4.8 | 2.9 |
+| Answer from the server | 7.9 | 6.7 |
+
+Over Wi-Fi the answer takes longer. No real packet was timed.
 
 The quick read only accepts names spelled exactly as in `quick_names.txt`, a copy of the
 server's list. After changing the list, run `python tools/export_quick_names.py`; a server
@@ -129,7 +142,7 @@ as in the Android emulator's usual room scene; start the emulator with
 }
 ```
 
-v2 adds a `medicines` list with the strength, how closely the name matched, and
+v2 adds a `medicines` list with how closely the name matched and
 whether the label could be fetched: see [../docs/api.md](../docs/api.md).
 
 `ScanResult` zips them into one entry per medicine. A short, missing or
@@ -166,9 +179,10 @@ Every text colour has a contrast of at least 4.5:1 on its background.
 **Type.** The platform's own font. The medicine name is the one loud line (32,
 bold); everything else is 14 to 22, told apart by weight before size.
 
-**The interface says it, not a sentence.** The viewfinder is live the whole time,
-also behind a result. Brackets show where to aim; they turn orange and breathe
-while scanning. The photo taken sits beside the name, so you can check it is the
+**The interface says it, not a sentence.** The viewfinder is live
+while you aim and behind a result. The camera and its light are off during a scan, which
+makes the phone faster, and the photo stands in their place. Brackets show where to aim;
+they turn orange and breathe while scanning. The photo taken sits beside the name, so you can check it is the
 box in your hand. The purpose is a quiet line under the name, and the warning is
 the only block. With several medicines, only the first gets the large name.
 

@@ -25,7 +25,7 @@ fun ScanResult.spokenSentences(): List<String> = buildList {
     }
 }
 
-/** Someone who cannot see the percentage should still hear that it is not 100. */
+/** Only the voice says this: the screen shows no percentage. */
 private fun checkTheName(medicines: List<Medicine>): List<String> {
     val unclear = medicines.filter(Medicine::isUnclear).map(Medicine::genericName)
     if (unclear.isEmpty()) return emptyList()

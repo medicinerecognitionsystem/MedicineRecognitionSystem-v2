@@ -11,7 +11,7 @@ from __future__ import annotations
 
 import re
 import unicodedata
-from typing import List, Optional
+from typing import List
 
 DOSAGE_FORMS = frozenset("""
 tablet tablets tab tabs caplet caplets capsule capsules cap caps syrup suspension
@@ -36,10 +36,9 @@ de et la le pour contient
 """.split())
 
 _STRENGTH = re.compile(
-    r"(?<![0-9.])(\d+(?:[.,]\d+)?)\s*(mg|mcg|ug|g|gm|iu|ml|%)"
-    r"(?:\s*/\s*(\d*(?:[.,]\d+)?)\s*(ml|g|gm))?(?![a-z])"
+    r"(?<![0-9.])\d+(?:[.,]\d+)?\s*(?:mg|mcg|ug|g|gm|iu|ml|%)"
+    r"(?:\s*/\s*\d*(?:[.,]\d+)?\s*(?:ml|g|gm))?(?![a-z])"
 )
-_DOSE_UNITS = {"mg", "mcg", "ug", "g", "gm", "iu", "%"}
 _WORD = re.compile(r"[a-z0-9]+(?:-[a-z0-9]+)*")
 
 
@@ -48,21 +47,6 @@ def normalised(text: str) -> str:
     text = text.replace("µ", "u").replace("μ", "u")
     decomposed = unicodedata.normalize("NFKD", re.sub("[®™©]", " ", text))
     return "".join(c for c in decomposed if not unicodedata.combining(c)).lower()
-
-
-def strength_in(text: str) -> Optional[str]:
-    """The one strength a piece of text gives, or None for none or several."""
-    found: List[str] = []
-    for amount, unit, per, per_unit in _STRENGTH.findall(normalised(text)):
-        if unit not in _DOSE_UNITS:
-            continue  # "60 ml" is the size of the bottle
-        unit = {"ug": "mcg", "gm": "g", "iu": "IU"}.get(unit, unit)
-        strength = f"{amount.replace(',', '.')} {unit}".replace(" %", "%")
-        if per_unit:
-            strength += f"/{per + ' ' if per else ''}{per_unit}"
-        if strength not in found:
-            found.append(strength)
-    return found[0] if len(found) == 1 else None
 
 
 def is_filler(word: str) -> bool:

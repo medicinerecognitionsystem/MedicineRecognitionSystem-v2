@@ -8,9 +8,9 @@
   "purpose":     ["Pain reliever/fever reducer", ""],
   "do_not_use":  ["Do not use if ...", ""],
   "medicines": [
-    {"name": "Ibuprofen", "strength": "400 mg", "confidence": 100,
+    {"name": "Ibuprofen", "confidence": 100,
      "matchedBy": "ingredient", "printedAs": "ibuprofen", "labelStatus": "found"},
-    {"name": "Paracetamol", "strength": null, "confidence": 91,
+    {"name": "Paracetamol", "confidence": 91,
      "matchedBy": "ingredient", "printedAs": "paracetamo1", "labelStatus": "unreachable"}
   ]
 }
@@ -26,8 +26,7 @@ new, in the same order.
 
 | Field | Meaning |
 |---|---|
-| `strength` | As printed. Null when none was read, or when the line names two medicines and it could belong to either |
-| `confidence` | How closely the printed text matches the name, 0 to 100. Not the chance of being right: a clearly printed name that is not the medicine still gets 100 |
+| `confidence` | How closely the printed text matches the name, 0 to 100. Not the chance of being right: a clearly printed name that is not the medicine still gets 100. Below 100, the page and the apps say aloud that the name was not read clearly |
 | `matchedBy` | `ingredient`, or `brand` when only a known brand was readable |
 | `labelStatus` | `found`; `no_label`: openFDA has none; `unreachable`: openFDA could not be asked, so try again |
 
@@ -39,6 +38,8 @@ new, in the same order.
 | 413, 415 | The file is too large, or not an accepted format |
 
 Errors are `{"error": "..."}`.
+
+The answer has no strength. It was sometimes misread, such as 2 mg as "2 g".
 
 ## The misleading message
 

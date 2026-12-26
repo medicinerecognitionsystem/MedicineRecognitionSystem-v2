@@ -22,7 +22,7 @@ extension ScanResult {
             + medicines.flatMap { $0.described(as: $0.genericName) }
     }
 
-    /// Someone who cannot see the percentage should still hear that it is not 100.
+    /// Only the voice says this: the screen shows no percentage.
     private var checkTheName: [String] {
         let unclear = medicines.filter(\.isUnclear).map(\.genericName)
         if unclear.isEmpty { return [] }
@@ -48,7 +48,7 @@ private enum Pattern {
         + #"|if you are now taking a prescription monoamine\b)"#
     /// The label's points are on lines of their own. A new line cannot be heard.
     static let pointThatReadsOn =
-        #"(?<=[A-Za-z0-9)])\n(?=(?i:if|with|for|on|in|while|when|unless|right|to|as)\b)"#
+        #"(?i)(?<=[a-z0-9)])\n(?:if|with|for|on|in|while|when|unless|right|to|as)\b"#
     static let lineAfterColon = #"(?<=[:,;])\n"#
     static let lineWithoutFullStop = #"(?<![.!?])\n"#
     static let slash = #"(?<=[a-z]{3})\s*/\s*(?=[a-z]{3})"#
@@ -105,10 +105,19 @@ private extension Medicine {
 
 private extension String {
     var linesToSpeech: String {
-        replacingPattern(Pattern.pointThatReadsOn, with: ", or ")
+        joiningPointsThatReadOn
             .replacingPattern(Pattern.lineAfterColon, with: " ")
             .replacingPattern(Pattern.lineWithoutFullStop, with: ". ")
             .replacingOccurrences(of: "\n", with: " ")
+    }
+
+    /// The word after the line break continues the sentence, so it gets a small letter.
+    private var joiningPointsThatReadOn: String {
+        var text = self
+        while let point = text.range(of: Pattern.pointThatReadsOn, options: .regularExpression) {
+            text.replaceSubrange(point, with: ", or " + text[point].dropFirst().lowercased())
+        }
+        return text
     }
 
     /// Ready to continue a sentence: no bullet, small first letter, "or" for a slash.

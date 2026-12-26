@@ -28,6 +28,10 @@ final class ScannerModel: ObservableObject {
     /// How the server's answer differs from the quick read.
     @Published private(set) var note: String?
 
+    /// The photo of the running scan, to show instead of the camera, which is off
+    /// meanwhile. It stays until the camera is back.
+    @Published private(set) var taken: Photo?
+
     private let identify: (Photo) async throws -> ScanResult
     private let quickRead: @Sendable (Photo) -> QuickText?
     private let flaw: @Sendable (Photo) -> PhotoFlaw?
@@ -82,6 +86,7 @@ final class ScannerModel: ObservableObject {
         state = .scanning
         message = nil
         canSendAnyway = false
+        taken = nil
         heldBack = nil
         scanNumber += 1
         let number = scanNumber
@@ -92,6 +97,9 @@ final class ScannerModel: ObservableObject {
             // Converting a large HEIC takes long enough to stall the screen.
             let photo = await Task.detached { Photo(data: data) }.value
             guard let photo else { throw UnreadablePhoto() }
+            // The next scan may have begun.
+            guard number == scanNumber else { return }
+            taken = photo
             var part = await Task.detached { closeUp(photo) }.value
             guard number == scanNumber else { return }
             let first = part ?? photo
@@ -229,6 +237,11 @@ final class ScannerModel: ObservableObject {
     func scanAgain() {
         scanNumber += 1
         reset()
+    }
+
+    /// For when the live picture is back. Not during a scan.
+    func forgetTaken() {
+        taken = nil
     }
 
     private func reset() {

@@ -11,7 +11,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.FilledIconButton
@@ -106,8 +105,8 @@ fun ResultSheet(
 }
 
 /**
- * Names only. What a medicine is for, its warnings and its strength wait for the
- * server, and so does the voice.
+ * Names only. What a medicine is for and its warnings wait for the server, and
+ * so does the voice.
  */
 @Composable
 private fun QuickRead(quick: ScanState.Scanning, photo: ImageBitmap?) {
@@ -146,7 +145,7 @@ private fun QuickRead(quick: ScanState.Scanning, photo: ImageBitmap?) {
             horizontalArrangement = Arrangement.spacedBy(12.dp),
             verticalAlignment = Alignment.CenterVertically,
         ) {
-            CircularProgressIndicator(Modifier.size(20.dp), strokeWidth = 2.5.dp)
+            Spinner(colors.primary, Color.Transparent, 2.5.dp, Modifier.size(20.dp))
             Text(
                 if (quick.isTakingLonger) {
                     "Taking a little longer"
@@ -226,18 +225,11 @@ private fun MedicineDetails(
         ) {
             // The photo beside the name: is this the box in your hand?
             if (isFirst && photo != null) Thumbnail(photo)
-            Column(Modifier.weight(1f), Arrangement.spacedBy(2.dp)) {
+            Box(Modifier.weight(1f)) {
                 MedicineName(
                     medicine.genericName,
                     style = if (isFirst) type.headlineLarge else type.titleLarge,
                 )
-                if (medicine.recognised.isNotEmpty()) {
-                    Text(
-                        medicine.recognised,
-                        style = type.bodyMedium,
-                        color = colors.onSurfaceVariant,
-                    )
-                }
             }
             // Its circle ends where the warning block ends.
             if (isFirst) speechButton()

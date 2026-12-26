@@ -98,22 +98,20 @@ final class ScanResultTests: XCTestCase {
         }
     }
 
-    func testSaysHowEachMedicineWasRecognised() throws {
+    func testReadsHowClearEachNameWasAndWhatBecameOfItsLabel() throws {
         let medicines = try parse("""
         {"genericName": "Paracetamol, Caffeine", "purpose": ["", ""], "do_not_use": ["", ""],
          "medicines": [
-           {"strength": "500 mg", "confidence": 91, "matchedBy": "ingredient",
+           {"confidence": 91, "matchedBy": "ingredient",
             "labelStatus": "unreachable"},
-           {"strength": null, "confidence": 100, "matchedBy": "brand",
+           {"confidence": 100, "matchedBy": "brand",
             "labelStatus": "no_label"}]}
         """)
 
-        XCTAssertEqual(medicines[0].recognised, "500 mg · 91% match")
         XCTAssertTrue(medicines[0].isUnclear)
         XCTAssertEqual(
             medicines[0].noDetailsText, "Can't reach the label service. Try again later"
         )
-        XCTAssertEqual(medicines[1].recognised, "From the brand name")
         XCTAssertFalse(medicines[1].isUnclear)
         XCTAssertEqual(medicines[1].noDetailsText, "No label details")
     }

@@ -51,7 +51,7 @@ def client(tmp_path, monkeypatch):
     monkeypatch.setattr(
         api.medicine_matcher,
         "read",
-        lambda texts: Reading([Match("ibuprofen", 100.0, "ibuprofen", "ingredient", None)], []),
+        lambda texts: Reading([Match("ibuprofen", 100.0, "ibuprofen", "ingredient")], []),
     )
     monkeypatch.setattr(
         api.drug_info_service,

@@ -48,7 +48,6 @@ def load_labels() -> dict[str, dict]:
                 "group": row["group"],
                 "ingredients": set(filter(None, row["ingredients"].split("+"))),
                 "also": set(filter(None, row["also_printed"].split("+"))),
-                "strength": row["strength"],
                 "brand": row["brand"],
             }
             for row in csv.DictReader(file)
@@ -74,7 +73,7 @@ class V1:
         for name in self.matcher.identify_drugs(lines):
             inside = {match.name for match in self.reader.read([name]).matches}
             found |= inside or {name}
-        return found, False, {}
+        return found, False
 
 
 class V2:
@@ -83,8 +82,7 @@ class V2:
 
     def names(self, lines):
         reading = self.matcher.read(lines)
-        strengths = {match.name: match.strength for match in reading.matches}
-        return set(strengths), bool(reading.uncertain), strengths
+        return {match.name for match in reading.matches}, bool(reading.uncertain)
 
 
 def was_read(name: str, lines: list[str]) -> bool:
@@ -110,22 +108,16 @@ def outcome(label: dict, found: set, unsure: bool) -> str:
     return "right" if wanted <= found else "partial"
 
 
-def score(matcher, results: dict, labels: dict, photos) -> dict:
+def score(matcher, results: dict, labels: dict, photos) -> dict[str, Counter]:
     groups: dict[str, Counter] = {}
-    strengths = Counter()
     for photo in photos:
         label = labels[photo]
-        found, unsure, read_strengths = matcher.names(lines_of(results[photo]))
+        found, unsure = matcher.names(lines_of(results[photo]))
         verdict = outcome(label, found, unsure)
         if label["group"] == "blank" and verdict == "nothing":
             verdict = "right"
         groups.setdefault(label["group"], Counter())[verdict] += 1
-        if label["strength"] and verdict == "right":
-            got = next((read_strengths[n] for n in read_strengths
-                        if n in {canonical(i) for i in label["ingredients"]}), None)
-            strengths["missing" if not got else
-                      "right" if got == label["strength"] else "wrong"] += 1
-    return {"groups": groups, "strengths": strengths}
+    return groups
 
 
 def table(title: str, rows: list[tuple[str, Counter]]) -> None:
@@ -161,12 +153,10 @@ def main() -> None:
                 continue
             reading = reader.read(lines_of(result))
             verdict = outcome(label, {m.name for m in reading.matches}, bool(reading.uncertain))
-            strengths = {m.strength for m in reading.matches} - {None}
-            bad_strength = label["strength"] and strengths - {label["strength"]}
-            if (verdict != "right" and label["group"] != "blank") or bad_strength or (
+            if (verdict != "right" and label["group"] != "blank") or (
                 label["group"] == "blank" and verdict != "nothing"
             ):
-                print(f"\n{photo} {verdict}: want {label['ingredients']} {label['strength']}")
+                print(f"\n{photo} {verdict}: want {label['ingredients']}")
                 for match in reading.matches:
                     print("   got", tuple(match))
                 for item in reading.uncertain:
@@ -182,7 +172,7 @@ def main() -> None:
                 for margin in (0.001, 8):
                     matcher = V2(MedicineMatcher(threshold=threshold, margin=margin))
                     photos = [p for p in results if p in labels and labels[p]["group"] in arguments.groups]
-                    total = sum(score(matcher, results, labels, photos)["groups"].values(), Counter())
+                    total = sum(score(matcher, results, labels, photos).values(), Counter())
                     rows.append((f"{threshold}%" + ("" if margin < 1 else ", unsure when close"), total))
             table(engine, rows)
         return
@@ -199,7 +189,7 @@ def main() -> None:
             if not photos:
                 continue
             for name, matcher in matchers.items():
-                counts = score(matcher, results, labels, photos)["groups"].get(group, Counter())
+                counts = score(matcher, results, labels, photos).get(group, Counter())
                 rows.append((f"{engine}, {name}", counts))
         table(f"{group} ({len(shared)} photos read by every engine)", rows)
 
@@ -212,13 +202,6 @@ def main() -> None:
         brand = [was_read(labels[p]["brand"], text[p]) for p in photos if labels[p]["brand"]]
         cells = [f"{sum(x)} of {len(x)} ({sum(x) / len(x):.0%})" if x else "-" for x in (generic, brand)]
         print(f"| {engine} | " + " | ".join(cells) + " |")
-
-    print("\n### Strength, where the medicine was right (v2 matcher)\n")
-    print("| | right | wrong | not read |\n|---|---:|---:|---:|")
-    for engine, results in engines.items():
-        photos = [p for p in results if labels.get(p, {}).get("group") in arguments.groups]
-        s = score(matchers["v2 matcher"], results, labels, photos)["strengths"]
-        print(f"| {engine} | {s['right']} | {s['wrong']} | {s['missing']} |")
 
     print("\n### Seconds per photo\n\n| | photos | median | slowest |\n|---|---:|---:|---:|")
     for engine, results in engines.items():

@@ -32,10 +32,11 @@ enum ImageFormat: String {
 }
 
 /// Image bytes ready to upload.
-struct Photo {
+struct Photo: Equatable {
     /// The backend's upload limit.
     static let maxBytes = 10 * 1024 * 1024
     private static let maxEdge: CGFloat = 3000
+    private static let previewEdge: CGFloat = 1600
 
     let data: Data
     let format: ImageFormat
@@ -61,6 +62,15 @@ struct Photo {
             return nil
         }
         self.init(data: jpeg, format: .jpeg)
+    }
+
+    /// The photo at screen size, or nil if it cannot be drawn.
+    func preview() -> UIImage? {
+        guard let image = UIImage(data: data) else { return nil }
+        let longest = max(image.size.width, image.size.height, 1)
+        let scale = min(1, Self.previewEdge / longest)
+        let size = CGSize(width: image.size.width * scale, height: image.size.height * scale)
+        return image.preparingThumbnail(of: size) ?? image
     }
 
     /// The part of the photo that `area` picks, given the size of the upright
