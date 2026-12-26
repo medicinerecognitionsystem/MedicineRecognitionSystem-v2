@@ -28,6 +28,10 @@ data class Medicine(
     /** The purpose without the word "Purpose" that labels open it with. */
     val purposeText: String get() = capitalised(purpose.replace(LEADING_PURPOSE, ""))
 
+    /** Fits in about two lines beside the photo. Many labels have whole paragraphs instead. */
+    val hasShortPurpose: Boolean
+        get() = hasPurpose && purposeText.length <= SHORT_PURPOSE && '\n' !in purposeText
+
     /** "Do not use" when the label opens with it, so the text need not repeat it. */
     val warningTitle: String get() = if (doNotUse == null) "Warning" else "Do not use"
     val warningText: String get() = doNotUse ?: warning
@@ -38,6 +42,7 @@ data class Medicine(
             ?.ifEmpty { null }
 
     private companion object {
+        const val SHORT_PURPOSE = 50
         val LEADING_PURPOSE = Regex("^\\s*purposes?\\b[\\s:]*", RegexOption.IGNORE_CASE)
         val LEADING_DO_NOT_USE = Regex("^\\s*do not use\\b[\\s:]*", RegexOption.IGNORE_CASE)
 

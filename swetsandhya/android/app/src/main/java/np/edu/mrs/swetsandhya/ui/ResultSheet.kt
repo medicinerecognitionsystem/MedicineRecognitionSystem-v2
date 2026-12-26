@@ -218,6 +218,7 @@ private fun MedicineDetails(
 ) {
     val colors = MaterialTheme.colorScheme
     val type = MaterialTheme.typography
+    val isPurposeBesidePhoto = isFirst && medicine.hasShortPurpose
     Column(verticalArrangement = Arrangement.spacedBy(20.dp)) {
         Row(
             horizontalArrangement = Arrangement.spacedBy(16.dp),
@@ -225,18 +226,27 @@ private fun MedicineDetails(
         ) {
             // The photo beside the name: is this the box in your hand?
             if (isFirst && photo != null) Thumbnail(photo)
-            Box(Modifier.weight(1f)) {
+            Column(Modifier.weight(1f), Arrangement.spacedBy(2.dp)) {
                 MedicineName(
                     medicine.genericName,
                     style = if (isFirst) type.headlineLarge else type.titleLarge,
                 )
+                if (isPurposeBesidePhoto) {
+                    Text(
+                        medicine.purposeText,
+                        style = type.bodyLarge,
+                        color = colors.onSurfaceVariant,
+                    )
+                }
             }
             // Its circle ends where the warning block ends.
             if (isFirst) speechButton()
         }
 
-        // Below the row, because it can be long and needs the full width.
-        if (medicine.hasPurpose) Paragraph(medicine.purposeText, colors.onSurfaceVariant)
+        // A long one needs the full width, and so do those of the other medicines.
+        if (medicine.hasPurpose && !isPurposeBesidePhoto) {
+            Paragraph(medicine.purposeText, colors.onSurfaceVariant)
+        }
 
         if (medicine.hasWarning) {
             Surface(

@@ -120,4 +120,14 @@ class ScanResultTest {
         assertFalse(second.isUnclear)
         assertEquals("No label details", second.noDetailsText)
     }
+
+    @Test
+    fun `only a short purpose fits beside the photo`() {
+        fun fits(purpose: String) = Medicine("Ibuprofen", purpose, "").hasShortPurpose
+
+        assertTrue(fits("Purpose Pain reliever/fever reducer"))
+        assertFalse(fits(""))
+        assertFalse(fits("Pain reliever\nFever reducer"))
+        assertFalse(fits("Amlodipine besylate tablets are indicated for the treatment of hypertension"))
+    }
 }
