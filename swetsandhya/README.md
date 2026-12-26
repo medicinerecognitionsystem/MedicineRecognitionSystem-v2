@@ -1,8 +1,7 @@
 # SwetSandhya
 
-The phone app for the Medicine Recognition System. Point the camera at a
-medicine package; the photo goes to the FastAPI backend, which returns what the
-medicine is used for and who should avoid it.
+The phone app of the Medicine Recognition System v2. Point the camera at a medicine packet, and the app
+sends the photo to the FastAPI server. The server answers with what the medicine is for and who should avoid it.
 
 There are two native apps with the same single screen:
 
@@ -14,8 +13,7 @@ There are two native apps with the same single screen:
 | Minimum version | Android 9 (API 28) | iOS 17 |
 | Build with | JDK 17, Android SDK 36 | a Mac with Xcode 16+ |
 
-The Django version (v0) has MedRec instead, in Java: the same app with another
-name and icon.
+v0 and v1 use an older Android app, MedRec, written in Java.
 
 ## Running
 
@@ -53,7 +51,7 @@ address with `-PmrsBaseUrl`.
 
 ### iOS
 
-**The iPhone app has never been compiled or run**, because there was no Mac.
+**The iPhone app has not been compiled or run yet**, because we have no Mac.
 
 Open `ios/SwetSandhya.xcodeproj` and run. For a physical phone, choose your team
 under Signing & Capabilities, and change the `MRS_BASE_URL` build setting of the
@@ -78,31 +76,26 @@ beside a result matches the brackets.
 
 ## Behaviour worth knowing
 
-**Photos nothing can be read from stay on the phone.** Before sending, the app checks for
-too little light, blur, and, with the phone's own text reader, no text at all. It then
-says what to do, such as "Too dark. Add more light", with "Send anyway" beside it. The
-light and blur limits let through all 249 packet photos labelled in `dataset/`. The
-server can still read some photos that count as blurry (4 of 20 in a trial with
-artificial blur), which is why sending is still offered. If the phone's reader takes more
-than 1.5 seconds, the photo is sent. Glare is not checked.
+**Bad photos are caught before sending.** The app checks for too little light, blur, and no text at all, using the phone's
+own text reader. It then says what to do, such as "Too dark. Add more light", with "Send anyway" beside it, because the
+server can still read some blurry photos (4 of 20 in a trial with artificial blur). All 249 packet photos labelled in
+`dataset/` pass the light and blur checks. If the phone's reader takes more than 1.5 seconds, the photo is sent. Glare is not
+checked.
 
-**The phone reads the name first, the server confirms it.** While the photo is with the
-server, ML Kit (Android) or Apple's Vision (iOS) reads it on the phone. A name found that
-way is shown at once, marked "Not confirmed yet". What the medicine is for, its warnings
-and the voice all wait for the server. If the server reads another name, that
-one replaces it and the sheet says "Corrected". If the server fails, the unconfirmed name
-is taken away again.
+**The phone reads the name first, and the server confirms it.** While the server works, ML Kit (Android) or Apple's
+Vision (iOS) reads the photo on the phone. A name found that way is shown at once, marked "Not confirmed yet". The purpose,
+the warnings and the voice wait for the server. If the server reads another name, that one replaces it and the sheet says
+"Corrected". If the server fails, the unconfirmed name is removed.
 
-Turning the camera off during a scan, with calmer movement on screen, made the Android app
-faster. On an OPPO A5 Pro, a budget phone, with saved photos and the server on a laptop over
-a USB cable, medians of 8 scans:
+The camera is off during a scan, because leaving it on slowed the Android app down. These are medians of 8 scans on an OPPO
+A5 Pro, a budget phone, with saved photos and the server on a laptop over a USB cable:
 
-| Seconds after the tap | Before | Now |
+| Seconds after the tap | Camera left on | Camera off, slower animation (now) |
 |---|---:|---:|
 | Name read by the phone, "Not confirmed yet" | 4.8 | 2.9 |
 | Answer from the server | 7.9 | 6.7 |
 
-Over Wi-Fi the answer takes longer. No real packet was timed.
+Over Wi-Fi the answer takes longer. We have not timed a real packet.
 
 The quick read only accepts names spelled exactly as in `quick_names.txt`, a copy of the
 server's list. After changing the list, run `python tools/export_quick_names.py`; a server
@@ -148,20 +141,17 @@ whether the label could be fetched: see [../docs/api.md](../docs/api.md).
 `ScanResult` zips them into one entry per medicine. A short, missing or
 wrongly-typed field gives a blank section rather than a failed scan.
 
-**Every result is read aloud** with the phone's own text-to-speech, in English
-because the labels are. The button beside the name stops it, or starts it again;
-the next scan speaks again. It also stops when the result is closed or the app is
-left. On Android the button is hidden if the phone has no English voice.
+**Every result is read aloud** in English, with the phone's own text-to-speech. The button beside the name stops it or
+starts it again. It also stops when the result is closed or the app is left. The button is hidden on an Android phone
+without an English voice.
 
-`SpokenResult` turns the label text into sentences: "The medicine you scanned is
-Ibuprofen. It is commonly used as a pain reliever or fever reducer. However, do
-not use it if ..." It adds joining words and leaves nothing out. openFDA runs a
-label's separate points together, so it also puts back a break where a known point
-starts. A point it does not know is read as it came.
+`SpokenResult` turns the label text into sentences: "The medicine you scanned is Ibuprofen. It is commonly used as a pain
+reliever or fever reducer. However, do not use it if ..." It leaves nothing out. openFDA runs the points of a label
+together, so it also puts a break before each point it knows.
 
 ## Design
 
-SwetSandhya means "white twilight", and the colours say so: white surfaces that
+SwetSandhya means "white twilight". The screens are white and
 warm to the orange of a low sun towards the bottom of the screen. The tokens are
 defined once per app: `ui/Theme.kt` on
 Android, `Theme/Palette.swift` and `Theme/Typography.swift` on iOS.
@@ -176,27 +166,20 @@ Android, `Theme/Palette.swift` and `Theme/Typography.swift` on iOS.
 
 Every text colour has a contrast of at least 4.5:1 on its background.
 
-**Type.** The platform's own font. The medicine name is the one loud line (32,
-bold); everything else is 14 to 22, told apart by weight before size.
+**Type.** The platform's own font. The medicine name is large and bold (32); everything else is 14 to 22.
 
-**The interface says it, not a sentence.** The viewfinder is live
-while you aim and behind a result. The camera and its light are off during a scan, which
-makes the phone faster, and the photo stands in their place. Brackets show where to aim;
-they turn orange and breathe while scanning. The photo taken sits beside the name, so you can check it is the
-box in your hand. The purpose is a quiet line under the name, and the warning is
-the only block. With several medicines, only the first gets the large name.
+**The screen.** The live camera picture is there while you aim and behind a result. During a scan the photo takes its
+place. Brackets show where to aim, and they turn orange and move while scanning. The photo is shown beside the name, so you
+can check that it is the right packet. The purpose is in small text under the name, and the warning is the only coloured
+block. With several medicines, only the first gets the large name.
 
-**The camera view is edge to edge with square corners**, like the phone's own
-camera. The brackets are rounded, and one rounded shape inside another looked bad.
+**The camera view** fills the screen and has square corners, like the phone's own camera. Only the brackets are rounded.
 
-Nothing looks like a button unless it is one. Keep messages to a few words.
-
-Still no home screen, and no scan line pulling the eye off the label.
+Only buttons look like buttons, and messages are a few words long. There is no home screen and no moving scan line.
 
 Each app uses its platform's own parts. Android is Material 3 with Roboto and a
 modal bottom sheet. iOS uses SF Pro with rounded headings that follow Dynamic
 Type, SF Symbols, and a system sheet with detents.
 
-Keep the two apps in step. A change to a message, a state or a layout rule in
-one belongs in the other. The one difference on purpose is the address sheet, which only
-Android has so far.
+If you change a message or a layout in one app, change it in the other too. Only the address sheet differs, because the
+iPhone app does not have it yet.

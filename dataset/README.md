@@ -1,9 +1,9 @@
 # The benchmark photos
 
 `python tools/fetch_dataset.py` downloads the photos into `photos/`. They are not
-in the repository, because they belong to their authors. `labels.csv` is: the
-ingredients, strength and brand printed on each packet, read from the photos by eye.
-Claude did that reading, so spot-check it before you rely on the numbers in a report.
+in the repository, because they belong to their authors. `labels.csv` is in the repository. It lists
+the ingredients, strength and brand printed on each packet. Claude, an AI model, read them from the
+photos, and no person has checked them yet, so check some before you rely on the results.
 
 | Photos | Source | Licence |
 |---|---|---|

@@ -41,12 +41,11 @@ Errors are `{"error": "..."}`.
 
 The answer has no strength. It was sometimes misread, such as 2 mg as "2 g".
 
-## The misleading message
+## When openFDA is down
 
-When openFDA could not be reached, v0 and v1 dropped the medicine and answered
-with an empty list, and the apps said "No medicine found. Move closer". A better
-photo could never have helped. Now the medicine is always reported, and the page
-and both apps say "Can't reach the label service. Try again later".
+When openFDA cannot be reached, v0 drops the medicine and answers
+with an empty list, and its app says "No medicine found. Move closer". A better
+photo does not help. v1 shows the medicine with "No label details". v2 also
+shows the medicine, and the page and both apps say "Can't reach the label service. Try again later".
 
-openFDA can also be slow. A lookup now stops after ten seconds in all; before, the
-limit applied to each piece of the reply, and one scan waited over a minute.
+openFDA can also be slow, so a lookup stops after ten seconds in all.

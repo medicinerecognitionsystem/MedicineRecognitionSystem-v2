@@ -1,8 +1,9 @@
 # EasyOCR and RapidOCR compared
 
-Which engine reads a medicine packet better? Both read the same 143 photos of packets
-with English names, and the text of both went through the same matcher. Neither the
-photos nor their text had been seen when the matcher was written.
+Both engines read the same 143 photos of packets with English names, and the text of both went through the same matcher. Neither
+the photos nor their text had been seen when the matcher was written.
+
+**These figures are provisional.** Claude, an AI model, read the correct answers from the photos, and no person has checked them yet.
 
 Measured on 2026-12-22 on a laptop processor (Intel Core i5-10210U, 4 cores, 20 GB of
 memory, no graphics card used).
@@ -19,8 +20,8 @@ memory, no graphics card used).
 | Most memory, small and large photos | 1.1 and 4.5 GB | not measured | **0.3 and 0.5 GB** |
 | Model files | 98 MB | 98 MB | **32 MB** |
 
-**RapidOCR reads more, and faster.** Photo by photo, it was right 36 times when EasyOCR
-was not, and EasyOCR once when RapidOCR was not. A gap like that is not chance
+**RapidOCR reads more, and faster.** Of the 143 photos, it was right 36 times when EasyOCR
+was not, and EasyOCR once when RapidOCR was not. This is very unlikely to be chance
 (sign test, p < 0.00001). Against EasyOCR with rotation it is 29 to 1.
 
 "Letter for letter" uses no matcher: the name is in the engine's text or it is not.
@@ -49,7 +50,7 @@ v1 is EasyOCR with v1's matcher. v2 is RapidOCR with v2's.
 | Every medicine right, of 143 | 51 (36%) | 136 (95%) |
 | Wrong medicine named | 3 | 0 |
 
-Both changes count. A new matcher alone takes EasyOCR from 51 to 101. RapidOCR with
+Both changes matter. A new matcher alone takes EasyOCR from 51 to 101. RapidOCR with
 v1's matcher gets only 65, and names a wrong medicine 7 times.
 
 ### english
@@ -82,7 +83,7 @@ X or Y".
 On 38 photos, mostly the pill side of a strip, neither engine led to a false name.
 (EasyOCR with rotation was not run on them.)
 
-## A mistake to know about
+## A misread strength
 
 RapidOCR read "Warfarin 2 mg" as "2 g". The medicine was right and the strength was
 wrong by a thousand times, and nothing in the result showed it. Over the 143 photos,
@@ -150,7 +151,6 @@ EasyOCR was not run on `foreign`.
   product, so 143 photos are worth somewhat fewer independent ones.
 - **Mostly Indian packets.** The `english` photos come from the same collection as the
   `pack` tuning photos, and `test` from the same as `foil`, so they are alike in style.
-- **The labels were read from the photos by Claude**, not by a pharmacist.
 - **Two details were settled after seeing results.** A salt ("fluticasone furoate") and a
   spelling (sulphate, sulfate) of the right medicine count as right, for both engines. An
   alias for dapagliflozin was added to the matcher.
