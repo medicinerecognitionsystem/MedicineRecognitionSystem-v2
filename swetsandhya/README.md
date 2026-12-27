@@ -136,7 +136,7 @@ as in the Android emulator's usual room scene; start the emulator with
 ```
 
 v2 adds a `medicines` list with how closely the name matched and
-whether the label could be fetched: see [../docs/api.md](../docs/api.md).
+whether there is a description: see [../docs/api.md](../docs/api.md).
 
 `ScanResult` zips them into one entry per medicine. A short, missing or
 wrongly-typed field gives a blank section rather than a failed scan.

@@ -3,7 +3,8 @@
 `python tools/fetch_dataset.py` downloads the photos into `photos/`. They are not
 in the repository, because they belong to their authors. `labels.csv` is in the repository. It lists
 the ingredients, strength and brand printed on each packet. Claude, an AI model, read them from the
-photos, and no person has checked them yet, so check some before you rely on the results.
+photos. Manish Majhi then compared the medicine names of the `english` and `test` groups, the 143 photos of the comparison, with the
+photos and found no mistake. No person has checked the other groups.
 
 | Photos | Source | Licence |
 |---|---|---|

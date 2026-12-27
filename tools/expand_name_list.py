@@ -3,17 +3,14 @@ Add INN spellings to the NDC generic-name list.
 
 Why this exists
 ---------------
-``DrugMatcher`` runs before ``FDAClient``. If a package prints "Paracetamol" and
-that string is absent from ``ndc_generic-names.txt``, the matcher returns no
-result and the request fails with 422 -- the synonym resolver in FDAClient is
-never reached, because nothing got that far.
-
-Resolving at the API stage alone is therefore not enough. The matcher's own
-vocabulary has to contain the INN spellings too, which is what this script adds.
+If a package prints "Paracetamol" and that string is absent from
+``ndc_generic-names.txt``, ``DrugMatcher`` returns no result and the request
+fails with 422. Its vocabulary has to contain the INN spellings too, which is
+what this script adds.
 
 What it does
 ------------
-For every INN/USAN pair in ``SynonymResolver.INN_TO_USAN``, if the USAN appears
+For every INN/USAN pair in ``INN_TO_USAN``, if the USAN appears
 in the list, the INN is appended. Purely additive: no existing entry is removed
 or changed, so the file stays a valid input for everything else.
 
@@ -33,12 +30,31 @@ import sys
 from pathlib import Path
 
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
-if str(PROJECT_ROOT) not in sys.path:
-    sys.path.insert(0, str(PROJECT_ROOT))
-
-from src.synonym_resolver import INN_TO_USAN  # noqa: E402
-
 DEFAULT_LIST = PROJECT_ROOT / "MRS" / "database" / "ndc_generic-names.txt"
+
+# INN (used in Nepal, India, the UK) -> USAN (used by the NDC list).
+INN_TO_USAN: dict[str, str] = {
+    "paracetamol": "acetaminophen",
+    "adrenaline": "epinephrine",
+    "noradrenaline": "norepinephrine",
+    "salbutamol": "albuterol",
+    "lignocaine": "lidocaine",
+    "frusemide": "furosemide",
+    "rifampicin": "rifampin",
+    "amoxycillin": "amoxicillin",
+    "cephalexin": "cefalexin",
+    "glibenclamide": "glyburide",
+    "gliclazide": "gliclazide",
+    "metamizole": "dipyrone",
+    "pethidine": "meperidine",
+    "thiopentone": "thiopental",
+    "oestradiol": "estradiol",
+    "beclometasone": "beclomethasone",
+    "chlorphenamine": "chlorpheniramine",
+    "dicyclomine": "dicycloverine",
+    "trimethoprim": "trimethoprim",
+    "phenobarbitone": "phenobarbital",
+}
 
 
 def expand(names: list[str]) -> tuple[list[str], list[tuple[str, str]]]:

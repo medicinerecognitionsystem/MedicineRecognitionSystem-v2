@@ -1,30 +1,16 @@
-# The database layer (`models/database.py`)
+# The descriptions (`utils/helper/drug_information.py`)
 
-The program stores one thing: the label information of medicines it has looked up. That takes three SQL statements, written directly
-with Python's built-in `sqlite3`:
+What each medicine is for and who should avoid it stands in `MRS/database/ingredient_descriptions.db`, an SQLite file of 1 MB. It is copied
+unchanged from [version 3](https://github.com/medicinerecognitionsystem/MedicineRecognitionSystem-v3/tree/main/core/tools/descriptions),
+which made it from openFDA's drug labels of 25 December 2026. The server needs no internet.
 
-```sql
-CREATE TABLE IF NOT EXISTS medicines (...)
-SELECT generic_name, purpose, do_not_use FROM medicines WHERE generic_name = ?
-INSERT OR IGNORE INTO medicines (generic_name, purpose, do_not_use) VALUES (?, ?, ?)
-```
+- **1,107 ingredients have a description.** The others have no label at openFDA, or one that does not fit them.
+- **The file is only read.** The server does not start if it is missing or has another format.
+- **Several requests at once:** each lookup opens its own connection, because a `sqlite3` connection cannot be shared between threads.
+- **New descriptions** are made in version 3 and copied here.
 
-- **If the database fails,** the scan continues without it.
-- **SQL injection:** values are always passed as parameters (`?`), never put into the SQL text. The tests check this with names such as
-  `'); DROP TABLE medicines;--`.
-- **Several requests at once:** each call opens its own connection, because a `sqlite3` connection cannot be shared between threads.
-  `INSERT OR IGNORE` lets two requests save the same medicine at the same time. The earlier code, which checked first and then
-  inserted, failed in 7 of 8 threads in a test made to provoke this. The new code failed in none.
-
-# The HTTP client (`src/http_client.py`)
-
-A small client for GET requests, built on `urllib.request`. Its errors have the same names as in `requests`: `RequestException`,
-`Timeout`, `ConnectionError` and `HTTPError`.
-
-`urllib` raises an error for 4xx and 5xx answers. This client returns them as normal answers, as `requests` does, because `FDAClient`
-checks for 404 and 429 itself.
-
-The tests use a real local web server, not mocks.
+The earlier version asked openFDA during each scan. On a phone that took 1.1 seconds for one ingredient (median), against about a millisecond
+from the file.
 
 # API
 
@@ -35,8 +21,8 @@ See [api.md](api.md).
 | Removed | Replaced by | Why |
 |---------|-------------|-----|
 | `thefuzz`, `RapidFuzz`, `python-Levenshtein` | `src/Levenshtein.py` | Required by the project |
-| `SQLAlchemy` | `models/database.py` | Too much for three SQL statements |
-| `requests` | `src/http_client.py` | The program only sends GET requests |
+| `SQLAlchemy` | Python's own `sqlite3` | Too much for one query |
+| `requests` | Nothing | The server asks nobody any more |
 
 Removing `SQLAlchemy`, `requests` and the four packages that `requests` needs took `requirements.txt` from 50 entries to 44.
 

@@ -3,7 +3,8 @@
 Both engines read the same 143 photos of packets with English names, and the text of both went through the same matcher. Neither
 the photos nor their text had been seen when the matcher was written.
 
-**These figures are provisional.** Claude, an AI model, read the correct answers from the photos, and no person has checked them yet.
+Claude, an AI model, read the correct answers from the photos, and Manish Majhi then checked all 143 by
+comparing each photo with the saved answer.
 
 Measured on 2026-12-22 on a laptop processor (Intel Core i5-10210U, 4 cores, 20 GB of
 memory, no graphics card used).

@@ -51,7 +51,7 @@ per search). It works well for one or two edits, but a 75% threshold on a 12-let
 
 # Regional names
 
-Packets in Nepal, India and the UK use international names (INN). The FDA list and openFDA use US names (USAN), which can be completely
+Packets in Nepal, India and the UK use international names (INN). The FDA list uses US names (USAN), which can be completely
 different:
 
 | International (INN) | US (USAN) | Score |
@@ -61,19 +61,7 @@ different:
 | salbutamol | albuterol | 70 |
 | lignocaine | lidocaine | 84 |
 
-Comparing letters cannot solve this, so `src/synonym_resolver.py` translates the names. It is needed in two places:
+Comparing letters cannot solve this, so the name list needs both. `python tools/expand_name_list.py` adds the international names from a
+short list, `INN_TO_USAN`. Without them, `paracetamol` is not found at all.
 
-1. **In the name list.** `python tools/expand_name_list.py` adds the international names. Without them, `paracetamol` is not found at
-   all.
-2. **Before asking openFDA.** The program asks for `acetaminophen` and shows the answer as `paracetamol`, the name on the packet.
-
-It looks for the US name in this order:
-
-1. `INN_TO_USAN`, a short list in the code, which also works offline.
-2. The SQLite cache of names looked up before.
-3. RxNorm, a free service of the US National Library of Medicine, through its [RxNav API](https://rxnav.nlm.nih.gov/).
-
-If none of them has the name, it is used as it is, so a failed lookup never stops a scan.
-
-RxNorm does not know South Asian brand names. A box that says only "Sitamol" is not recognised unless the name is added to
-`INN_TO_USAN`.
+A box that says only "Sitamol", a South Asian brand name, is not recognised unless the name is added to that list.

@@ -230,9 +230,7 @@ def upload_medicine_image(request: Request, photo: UploadFile = File(...)):
                 detail="No medicines detected in the image"
             )
 
-        # A recognised medicine is always reported, whatever happens here. It
-        # used to vanish when openFDA could not be reached, and the apps then
-        # said "No medicine found. Move closer".
+        # A recognised medicine is always reported, also without a description.
         lookups = drug_info_service.lookup_all([m.name for m in reading.matches])
         response_data = build_response(reading.matches, lookups)
 

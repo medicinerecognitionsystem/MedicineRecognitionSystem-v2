@@ -19,8 +19,8 @@ name matching.
 | Seconds for a small photo, a large photo | 1.7, 11.5 | **1.0, 2.8** |
 | Memory, at most | 4.5 GB | **0.5 GB** |
 
-These figures are provisional: Claude, an AI model, read the correct answers from the photos, and no person has
-checked them yet. All the results are in [benchmark/results.md](benchmark/results.md) and on the
+Claude, an AI model, read the correct answers from the photos, and Manish Majhi then checked all 143 by
+comparing each photo with the saved answer. All the results are in [benchmark/results.md](benchmark/results.md) and on the
 [website](https://medicinerecognitionsystem.github.io).
 
 ## What changed from v0 and v1
@@ -31,7 +31,7 @@ checked them yet. All the results are in [benchmark/results.md](benchmark/result
 | Names searched | US products | US products | Ingredients, international spelling |
 | Match threshold | 85% | 75% | 85%, and "could be X or Y" when two are close |
 | Says when a name was not read clearly | No | No | Yes, when read aloud |
-| openFDA unreachable | "No medicine found" | The medicine, and "No label details" | The medicine, and "Can't reach the label service" |
+| Descriptions | From openFDA, during the scan | Stored on the server | Stored on the server |
 | Phone apps | MedRec (Java) | MedRec (Java) | SwetSandhya (Kotlin, Swift) |
 
 [v3](https://github.com/medicinerecognitionsystem/MedicineRecognitionSystem-v3) is v2 rewritten in C++, with an Android app that
@@ -47,7 +47,7 @@ name was not read clearly.
 ## Requirements
 
 - **Python 3.12 to 3.14.**
-- An internet connection, for openFDA.
+- An internet connection, only to install it.
 - Optional: a **C compiler** (`cl`, `gcc` or `clang`), which makes the name matching faster.
 - For the apps: **JDK 17 and the Android SDK**, or a **Mac with Xcode 16 or later** for iPhone.
 
@@ -106,10 +106,9 @@ POST /api/upload  (routes/api.py)
       v
   find the ingredient names                            utils/helper/medicine_matcher.py
       |  custom Levenshtein, C kernel or pure Python    src/Levenshtein.py
-      |  regional names resolved to their INN           src/synonym_resolver.py
       v
-  look up the label                                    utils/helper/fda_client.py
-      |  minimal urllib-based client                    src/http_client.py
+  find the stored description                          utils/helper/drug_information.py
+      |
       v
   JSON: genericName, purpose, do_not_use, medicines    docs/api.md
 ```
@@ -119,7 +118,7 @@ More detail is in:
 - [docs/matching-v2.md](docs/matching-v2.md): how v2 decides which medicine it is
 - [docs/api.md](docs/api.md): the HTTP interface
 - [docs/levenshtein.md](docs/levenshtein.md): the edit distance code in Python and C, with benchmarks
-- [docs/internals.md](docs/internals.md): the database layer and the HTTP client
+- [docs/internals.md](docs/internals.md): the stored descriptions
 - [docs/matching.md](docs/matching.md): v1's matching
 
 ## Layout
@@ -129,8 +128,7 @@ main.py                  Application entry point
 routes/                  HTTP endpoints
 utils/                   Image processing and the drug pipeline
   helper/uploads.py      Upload validation and safe naming
-src/                     Levenshtein, the C kernel, the HTTP client, synonyms
-models/                  The medicine database
+src/                     Levenshtein, the C kernel, and word rules
 dataset/                 The benchmark photos' labels and sources
 benchmark/               The OCR comparison and its results
 tools/                   One-off and maintenance scripts
@@ -138,7 +136,7 @@ tests/                   The test suite
 docs/                    Design notes
 static/                  The web page, RxIntel
 swetsandhya/             The native mobile apps: android/ and ios/
-MRS/                     Runtime data: models, media, cache, temp, database
+MRS/                     Models, name lists and descriptions; also media, cache, temp
 ```
 
 ## Testing
@@ -169,6 +167,8 @@ node --test tests/label.test.mjs
 
 ## Known gaps
 
+- **Some medicines have no description.** They are shown with "No label details". The descriptions are from
+  25 December 2026 and change only with the program.
 - **A doubtful second medicine is not mentioned** when another one was clear.
 - **The test photos are mostly Indian packets.** See [dataset/README.md](dataset/README.md).
 - **There is no sign-in and no rate limit,** and each scan takes a lot of processing.

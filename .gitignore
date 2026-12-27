@@ -36,10 +36,11 @@ src/clevenshtein/build/
 .coverage
 htmlcov/
 
-# The medicine database is created by models.database.init_db() and filled as
-# medicines are looked up. The name list is shipped: nothing matches without it.
+# Older versions kept the labels they had looked up here (db.sqlite3). The name
+# list and the descriptions are shipped.
 MRS/database/*
 !MRS/database/ndc_generic-names.txt
+!MRS/database/ingredient_descriptions.db
 !MRS/database/ingredients.txt
 !MRS/database/ingredients_extra.txt
 !MRS/database/brands_nepal.csv

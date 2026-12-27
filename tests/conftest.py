@@ -60,16 +60,3 @@ def sample_image():
     import numpy as np
 
     return np.full((40, 60, 3), 255, dtype=np.uint8)
-
-
-@pytest.fixture
-def fda_payload():
-    """A trimmed openFDA label response."""
-    return {
-        "results": [
-            {
-                "purpose": ["Pain reliever/fever reducer"],
-                "do_not_use": ["Do not use with other drugs containing NSAIDs"],
-            }
-        ]
-    }

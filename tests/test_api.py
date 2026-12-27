@@ -14,7 +14,7 @@ from fastapi import FastAPI
 from fastapi.testclient import TestClient
 
 from routes import api as api_module
-from utils.helper.fda_client import FOUND, NO_LABEL, UNREACHABLE, LabelLookup
+from utils.helper.drug_information import FOUND, NO_LABEL, LabelLookup
 from utils.helper.medicine_matcher import Match, Reading, Uncertain
 from routes import health as health_module
 
@@ -58,16 +58,15 @@ class FakeMatcher:
 
 
 class FakeDrugInformation:
-    """Answers from ``info``; a name that is not in it gets ``otherwise``."""
+    """Answers from ``info``; a name that is not in it has no label."""
 
-    def __init__(self, info, otherwise=NO_LABEL):
+    def __init__(self, info):
         self.info = {entry["generic_name"]: entry for entry in info.values()}
-        self.otherwise = otherwise
 
     def lookup_all(self, drug_names):
         return [
             LabelLookup(FOUND, self.info[name]) if name in self.info
-            else LabelLookup(self.otherwise)
+            else LabelLookup(NO_LABEL)
             for name in drug_names
         ]
 
@@ -78,7 +77,7 @@ def wire_services(monkeypatch, tmp_path):
     monkeypatch.chdir(tmp_path)
 
     def configure(
-        extracted_text=None, drugs=None, info=None, uncertain=(), otherwise=NO_LABEL
+        extracted_text=None, drugs=None, info=None, uncertain=()
     ):
         monkeypatch.setattr(
             api_module, "image_processor", FakeImageProcessor(extracted_text)
@@ -87,7 +86,7 @@ def wire_services(monkeypatch, tmp_path):
             api_module, "medicine_matcher", FakeMatcher(drugs or [], uncertain)
         )
         monkeypatch.setattr(
-            api_module, "drug_info_service", FakeDrugInformation(info or {}, otherwise)
+            api_module, "drug_info_service", FakeDrugInformation(info or {})
         )
 
     return configure
@@ -174,9 +173,8 @@ class TestRecognisedWithoutALabel:
     empty and the apps said "No medicine found. Move closer".
     """
 
-    @pytest.mark.parametrize("status", [UNREACHABLE, NO_LABEL])
-    def test_the_medicine_is_still_reported(self, client, wire_services, jpeg_bytes, status):
-        wire_services(["ibuprofen"], ["ibuprofen"], {}, otherwise=status)
+    def test_the_medicine_is_still_reported(self, client, wire_services, jpeg_bytes):
+        wire_services(["ibuprofen"], ["ibuprofen"], {})
 
         response = client.post(
             "/api/upload", files={"photo": ("pill.jpg", jpeg_bytes, "image/jpeg")}
@@ -185,7 +183,7 @@ class TestRecognisedWithoutALabel:
         assert response.status_code == 200
         assert response.json()["genericName"] == "Ibuprofen"
         assert response.json()["purpose"] == [""]
-        assert response.json()["medicines"][0]["labelStatus"] == status
+        assert response.json()["medicines"][0]["labelStatus"] == NO_LABEL
 
     def test_details_stay_with_their_own_medicine(self, client, wire_services, jpeg_bytes):
         """The missing one is first, so a shifted list would show up here."""

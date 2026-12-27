@@ -11,3 +11,4 @@ setup.sh text eol=lf
 *.so binary
 *.dll binary
 *.dylib binary
+*.db binary

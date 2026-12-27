@@ -18,7 +18,7 @@ from fastapi import FastAPI
 from fastapi.testclient import TestClient
 
 import routes.api as api
-from utils.helper.fda_client import FOUND, LabelLookup
+from utils.helper.drug_information import FOUND, LabelLookup
 from utils.helper.medicine_matcher import Match, Reading
 
 PNG_BYTES = (
