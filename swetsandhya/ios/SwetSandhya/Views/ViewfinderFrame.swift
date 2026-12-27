@@ -86,7 +86,8 @@ struct ViewfinderFrame: View {
     }
 }
 
-private let cornerRadius: CGFloat = 24
+// Not "cornerRadius": every Shape has a function of that name.
+private let bracketRadius: CGFloat = 24
 private let holeGap: CGFloat = 7
 
 /// Everything outside the hole.
@@ -98,7 +99,7 @@ private struct Surround: Shape {
         var path = Path(rect.insetBy(dx: -rect.width / 4, dy: -rect.height / 4))
         path.addRoundedRect(
             in: hole,
-            cornerSize: CGSize(width: cornerRadius - holeGap, height: cornerRadius - holeGap)
+            cornerSize: CGSize(width: bracketRadius - holeGap, height: bracketRadius - holeGap)
         )
         return path
     }
@@ -123,16 +124,16 @@ private struct Bracket: Shape {
     let window: CGRect
 
     func path(in rect: CGRect) -> Path {
-        let reach = cornerRadius + 18
+        let reach = bracketRadius + 18
         let (dx, dy) = (corner.inwards.dx, corner.inwards.dy)
         let x = dx > 0 ? window.minX : window.maxX
         let y = dy > 0 ? window.minY : window.maxY
 
         var path = Path()
         path.move(to: CGPoint(x: x, y: y + dy * reach))
-        path.addLine(to: CGPoint(x: x, y: y + dy * cornerRadius))
+        path.addLine(to: CGPoint(x: x, y: y + dy * bracketRadius))
         path.addQuadCurve(
-            to: CGPoint(x: x + dx * cornerRadius, y: y),
+            to: CGPoint(x: x + dx * bracketRadius, y: y),
             control: CGPoint(x: x, y: y)
         )
         path.addLine(to: CGPoint(x: x + dx * reach, y: y))
