@@ -51,7 +51,8 @@ address with `-PmrsBaseUrl`.
 
 ### iOS
 
-**The iPhone app has not been compiled or run yet**, because we have no Mac.
+**The iPhone app has not been tried on an iPhone yet.** GitHub's Mac compiles it and runs its tests in a simulator,
+which has no camera.
 
 Open `ios/SwetSandhya.xcodeproj` and run. For a physical phone, choose your team
 under Signing & Capabilities, and change the `MRS_BASE_URL` build setting of the

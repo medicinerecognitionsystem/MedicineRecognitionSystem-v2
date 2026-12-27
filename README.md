@@ -4,7 +4,7 @@ Take a photo of a medicine packet to see what the medicine is for and who should
 
 This is the third version. It reads packets with RapidOCR instead of EasyOCR and has new name matching, a new
 web page, RxIntel, and new phone apps, [SwetSandhya](swetsandhya/README.md), for Android and iPhone.
-The iPhone app has not been compiled or run yet.
+The iPhone app passes its tests in a simulator, but has not been tried on an iPhone.
 
 ## EasyOCR and RapidOCR compared
 
